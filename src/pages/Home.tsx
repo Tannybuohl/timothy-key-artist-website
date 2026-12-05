@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
-import { SONGS, PROFILE_IMAGE, THEMES } from '../data/songs';
+import { TRACKS, PROFILE_IMAGE, ALBUM, THEMES } from '../data/songs';
 import { SongCard } from '../components/SongCard';
-import { Play, ExternalLink, Heart, Sparkles, MapPin, Calendar, Users, Music as MusicIcon, Award } from 'lucide-react';
+import { ExternalLink, Sparkles, MapPin, Disc, Radio, Clock, ArrowRight } from 'lucide-react';
 import gsap from 'gsap';
 
 interface HomeProps {
@@ -10,7 +10,6 @@ interface HomeProps {
 
 export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
   const heroRef = useRef<HTMLDivElement>(null);
-  const sectionsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // GSAP Hero Entrance
@@ -18,7 +17,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
       gsap.fromTo(
         heroRef.current.querySelectorAll('.hero-anim'),
         { opacity: 0, y: 30 },
-        { opacity: 1, y: 0, duration: 1, stagger: 0.15, ease: 'power3.out' }
+        { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out' }
       );
     }
 
@@ -27,11 +26,11 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
     sections.forEach((sec) => {
       gsap.fromTo(
         sec,
-        { opacity: 0, y: 40 },
+        { opacity: 0, y: 35 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.9,
+          duration: 0.8,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: sec,
@@ -43,83 +42,85 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
     });
   }, []);
 
-  const theVessel = SONGS[0];
-  const heavier = SONGS[2];
-  const sunlit = SONGS[1];
-  const latestSongs = SONGS.slice(3, 7);
+  const leadTrack = TRACKS[0]; // Earthen Vessel
+  const firstBatch = TRACKS.slice(1, 4); // WUTB, Heavier, OD@AT
+  const secondBatch = TRACKS.slice(4, 8); // Fragment Memories, The Seeker, Pages of Time, Eyes Full Of Grace
 
   return (
     <div className="pt-28 pb-20 px-6 lg:px-12 max-w-7xl mx-auto space-y-24">
       {/* 1. HERO SECTION */}
       <div ref={heroRef} className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-7 space-y-6">
-          <div className="hero-anim inline-flex items-center gap-2 bg-[#FFF5DF] border border-[#FFB958]/40 px-4 py-1.5 rounded-full text-xs font-mono text-[#7B4400]">
-            <MapPin size={14} className="text-[#D99A36]" />
-            <span>Puyallup, Washington, USA</span>
-            <span className="text-[#FFB958]">•</span>
-            <span>Account since March 2025</span>
+          {/* Lead Story Badge */}
+          <div className="hero-anim inline-flex items-center gap-2 bg-gradient-to-r from-amber-500/15 via-rose-500/15 to-teal-500/15 border border-amber-400/50 px-4 py-1.5 rounded-full text-xs font-mono text-[#7B4400] shadow-sm">
+            <span className="w-2 h-2 rounded-full bg-orange-600 animate-ping" />
+            <span className="font-bold text-orange-900">{ALBUM.leadStory}</span>
           </div>
 
-          <h1 className="hero-anim font-serif font-bold text-5xl lg:text-7xl text-[#7B4400] tracking-tight leading-[1.1]">
-            TIMOTHY KEY
-          </h1>
+          <div className="hero-anim space-y-2">
+            <h1 className="font-serif font-bold text-5xl lg:text-7xl text-[#7B4400] tracking-tight leading-[1.08]">
+              TIMOTHY KEY
+            </h1>
+            <p className="text-xl lg:text-2xl text-[#325769] font-medium">
+              Solo Singer-Songwriter • Puyallup, Washington
+            </p>
+          </div>
 
-          <p className="hero-anim text-xl lg:text-2xl text-[#325769] font-medium">
-            Solo Singer-Songwriter • Guitarist, Vocalist, Songwriter
-          </p>
-
-          <p className="hero-anim text-[#432E14]/80 text-lg leading-relaxed max-w-xl">
+          <p className="hero-anim text-[#432E14]/90 text-lg leading-relaxed max-w-xl">
             Solo singer-songwriter from Puyallup, Washington. Guitar, vocals, songwriting — he plays his own instruments.
           </p>
 
+          {/* Action Buttons with warm vibrant colors */}
           <div className="hero-anim flex flex-wrap items-center gap-4 pt-2">
             <a
-              href="https://www.bandlab.com/timothy733"
+              href={ALBUM.albumUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-4 rounded-full bg-gradient-to-r from-[#FFB958] to-[#845400] text-white font-medium text-base shadow-lg hover:shadow-xl hover:from-[#f3ab46] hover:to-[#734700] transition-all transform hover:-translate-y-0.5 inline-flex items-center gap-2"
+              className="px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-500 via-orange-600 to-[#7B4400] text-white font-medium text-base shadow-lg hover:shadow-orange-400/40 hover:from-amber-600 hover:to-orange-700 transition-all transform hover:-translate-y-0.5 inline-flex items-center gap-2"
             >
-              <span>Listen on BandLab</span>
+              <span>Listen to 'Caliber .37'</span>
               <ExternalLink size={18} />
             </a>
             <button
               onClick={() => onNavigate('music')}
-              className="px-8 py-4 rounded-full bg-[#FFF5DF] border border-[#FFB958]/40 text-[#7B4400] font-medium text-base hover:bg-[#ffeed3] transition-colors cursor-pointer"
+              className="px-7 py-3.5 rounded-full bg-[#FFF5DF] border-2 border-[#FFB958]/50 text-[#7B4400] font-medium text-base hover:bg-amber-100 hover:border-amber-400 transition-all cursor-pointer inline-flex items-center gap-2"
             >
-              Explore Music
+              <span>Explore All 8 Tracks</span>
+              <ArrowRight size={17} />
             </button>
           </div>
 
-          {/* Quick Stats Strip */}
-          <div className="hero-anim grid grid-cols-3 gap-4 pt-6 border-t border-[#FFB958]/30 max-w-lg">
-            <div className="bg-[#FFF5DF]/60 p-3 rounded-2xl border border-[#FFB958]/20">
-              <div className="font-serif font-bold text-2xl text-[#7B4400]">233</div>
-              <div className="text-xs text-[#325769] uppercase font-mono">Followers</div>
+          {/* Verified Stats Strip */}
+          <div className="hero-anim grid grid-cols-3 gap-3 pt-6 border-t border-[#FFB958]/30 max-w-lg">
+            <div className="bg-[#FFF5DF] p-3 rounded-2xl border border-amber-300/40 shadow-xs">
+              <div className="font-serif font-bold text-2xl text-amber-900">233</div>
+              <div className="text-[11px] text-[#325769] uppercase font-mono">Followers</div>
             </div>
-            <div className="bg-[#FFF5DF]/60 p-3 rounded-2xl border border-[#FFB958]/20">
-              <div className="font-serif font-bold text-2xl text-[#7B4400]">Mar 2025</div>
-              <div className="text-xs text-[#325769] uppercase font-mono">Active Since</div>
+            <div className="bg-[#FFF5DF] p-3 rounded-2xl border border-teal-300/40 shadow-xs">
+              <div className="font-serif font-bold text-2xl text-teal-900">Mar 2025</div>
+              <div className="text-[11px] text-[#325769] uppercase font-mono">Account Active</div>
             </div>
-            <div className="bg-[#FFF5DF]/60 p-3 rounded-2xl border border-[#FFB958]/20">
-              <div className="font-serif font-bold text-2xl text-[#7B4400]">13</div>
-              <div className="text-xs text-[#325769] uppercase font-mono">Streaming Here</div>
+            <div className="bg-[#FFF5DF] p-3 rounded-2xl border border-rose-300/40 shadow-xs">
+              <div className="font-serif font-bold text-2xl text-rose-900">8 Tracks</div>
+              <div className="text-[11px] text-[#325769] uppercase font-mono">Streaming Here</div>
             </div>
           </div>
         </div>
 
-        {/* Hero Image / Sun-Glow Frame */}
+        {/* Hero Profile Photo Frame with Sun-Glow */}
         <div className="lg:col-span-5 relative flex justify-center">
-          <div className="absolute -inset-4 bg-gradient-to-tr from-[#FFB958]/30 via-[#FFF5DF] to-[#325769]/20 rounded-[36px] blur-xl opacity-70" />
+          <div className="absolute -inset-4 bg-gradient-to-tr from-amber-400/30 via-rose-300/20 to-teal-400/25 rounded-[36px] blur-2xl opacity-75" />
           <div className="relative w-full max-w-md rounded-[28px] overflow-hidden border-4 border-[#FFB958] shadow-2xl bg-[#FFF5DF]">
             <img
               src={PROFILE_IMAGE}
               alt="Timothy Key"
+              loading="lazy"
               referrerPolicy="no-referrer"
-              className="w-full h-[460px] object-cover hover:scale-105 transition-transform duration-700"
+              className="w-full h-[450px] object-cover hover:scale-105 transition-transform duration-700"
             />
-            <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#7B4400]/90 via-[#7B4400]/40 to-transparent p-6 text-white">
+            <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#7B4400] via-[#7B4400]/60 to-transparent p-6 text-white">
               <div className="font-serif text-2xl font-bold">Timothy Scott Key</div>
-              <p className="text-xs font-mono text-[#FFF5DF] opacity-90 mt-1">
+              <p className="text-xs font-mono text-amber-200 mt-1">
                 "Heavy is the hammer that strikes the nail."
               </p>
             </div>
@@ -127,163 +128,223 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
         </div>
       </div>
 
-      {/* 2. FEATURED: THE VESSEL */}
-      <div className="scroll-reveal bg-[#FFF5DF] rounded-[32px] p-8 lg:p-12 border border-[#FFB958]/40 shadow-xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#FFB958]/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-8">
-          <div>
-            <div className="inline-flex items-center gap-2 bg-[#FFB958]/20 text-[#7B4400] px-3.5 py-1 rounded-full text-xs font-mono font-bold mb-3">
-              <Sparkles size={14} />
-              <span>Flagship Track — 47 likes</span>
-            </div>
-            <h2 className="font-serif font-bold text-3xl lg:text-4xl text-[#7B4400]">
-              Featured Track: The Vessel
-            </h2>
-            <p className="text-sm text-[#432E14]/80 mt-1">
-              Timothy's acoustic track with 47 likes and 5,896 plays.
-            </p>
+      {/* 2. ALBUM SPOTLIGHT: CALIBER .37 */}
+      <div className="scroll-reveal bg-gradient-to-br from-[#FFF5DF] via-[#FFF8F0] to-[#FFEFE4] rounded-[32px] p-8 lg:p-12 border-2 border-amber-400/40 shadow-xl relative overflow-hidden">
+        {/* Decorative backdrop shapes */}
+        <div className="absolute -top-16 -right-16 w-80 h-80 bg-gradient-to-br from-amber-400/20 via-orange-400/15 to-transparent rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-16 -left-16 w-80 h-80 bg-gradient-to-tr from-teal-400/20 via-sky-400/15 to-transparent rounded-full blur-3xl pointer-events-none" />
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          {/* Large Album Cover */}
+          <div className="lg:col-span-5 flex justify-center">
+            <a
+              href={ALBUM.albumUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block relative rounded-[24px] overflow-hidden shadow-2xl border-4 border-amber-300 max-w-sm hover:scale-[1.02] transition-transform duration-300"
+            >
+              <img
+                src={ALBUM.coverUrl}
+                alt="Caliber .37 Album Cover"
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className="w-full aspect-square object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6 text-white font-mono text-xs">
+                <span>Open Album on BandLab ↗</span>
+              </div>
+            </a>
           </div>
-          <button
-            onClick={() => onNavigate('music')}
-            className="px-6 py-3 rounded-full bg-[#7B4400] text-white text-sm font-medium hover:bg-[#845400] transition-colors cursor-pointer whitespace-nowrap"
-          >
-            View All Catalogue →
-          </button>
+
+          {/* Album Information */}
+          <div className="lg:col-span-7 space-y-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-bold bg-amber-100 text-amber-900 border border-amber-300">
+              <Disc size={14} className="text-orange-600 animate-spin" />
+              <span>Full-Length Album • Released 5 December 2026</span>
+            </div>
+
+            <h2 className="font-serif font-bold text-4xl lg:text-5xl text-[#7B4400] leading-tight">
+              <a
+                href={ALBUM.albumUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-orange-800 transition-colors inline-flex items-center gap-2"
+              >
+                <span>Caliber .37</span>
+                <ExternalLink size={24} className="text-orange-500 shrink-0" />
+              </a>
+            </h2>
+
+            <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
+              <span className="px-3 py-1 bg-amber-100 text-amber-900 rounded-lg border border-amber-200">
+                Genre: progressive-rock
+              </span>
+              <span className="px-3 py-1 bg-teal-100 text-teal-900 rounded-lg border border-teal-200">
+                8 Tracks
+              </span>
+              <span className="px-3 py-1 bg-rose-100 text-rose-900 rounded-lg border border-rose-200">
+                {ALBUM.totalDuration}
+              </span>
+              <span className="px-3 py-1 bg-violet-100 text-violet-900 rounded-lg border border-violet-200">
+                Platform: BandLab Exclusive
+              </span>
+            </div>
+
+            <p className="text-[#432E14]/85 text-base leading-relaxed">
+              Timothy Key's new progressive-rock album 'Caliber .37' features 8 interconnected original compositions spanning 38 minutes of dynamic guitar work, introspective songwriting, and rich atmospheric arrangements.
+            </p>
+
+            <div className="p-3.5 bg-amber-50 rounded-xl border border-amber-200 text-xs text-[#432E14]/80">
+              <strong>Release Note:</strong> {ALBUM.distroKidNote}
+            </div>
+
+            <div className="pt-2 flex flex-wrap gap-3">
+              <a
+                href={ALBUM.albumUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3 rounded-full bg-gradient-to-r from-amber-500 via-orange-600 to-[#7B4400] text-white text-sm font-medium hover:from-amber-600 hover:to-orange-700 shadow-md transition-all inline-flex items-center gap-2"
+              >
+                <span>View Full Album on BandLab</span>
+                <ExternalLink size={16} />
+              </a>
+              <button
+                onClick={() => onNavigate('music')}
+                className="px-6 py-3 rounded-full bg-white border border-[#FFB958] text-[#7B4400] text-sm font-medium hover:bg-amber-50 transition-colors cursor-pointer"
+              >
+                Jump to Music Player
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 3. OPENING TRACK SPOTLIGHT: EARTHEN VESSEL */}
+      <div className="scroll-reveal space-y-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#FFB958]/30 pb-3">
+          <div>
+            <span className="text-xs font-mono text-amber-800 uppercase tracking-wider block mb-1">
+              Track 01 • Opening Composition
+            </span>
+            <h2 className="font-serif font-bold text-3xl text-[#7B4400]">
+              Earthen Vessel
+            </h2>
+          </div>
+          <p className="text-xs sm:text-sm text-[#432E14]/75 max-w-md">
+            "We're all Earthen vessels of the potter's hand, be wary of what you put in your vessel."
+          </p>
         </div>
 
         <div className="max-w-4xl mx-auto">
-          <SongCard song={theVessel} index={0} />
+          <SongCard track={leadTrack} index={0} />
         </div>
       </div>
 
-      {/* 3. NEW MUSIC ROW: THE VESSEL + HEAVIER */}
+      {/* 4. NEW ALBUM TRACKS (TRACKS 2, 3, 4) */}
       <div className="scroll-reveal space-y-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#FFB958]/30 pb-3">
           <div>
-            <span className="text-xs font-mono text-[#325769] uppercase tracking-wider block mb-1">
-              Fresh Releases
+            <span className="text-xs font-mono text-teal-800 uppercase tracking-wider block mb-1">
+              Tracks 02 – 04
             </span>
             <h2 className="font-serif font-bold text-3xl text-[#7B4400]">
-              New Music
+              From 'Caliber .37'
             </h2>
           </div>
-          <p className="text-sm text-[#432E14]/70 max-w-md">
-            The latest creations fresh from the studio in Puyallup, Washington.
+          <p className="text-sm text-[#432E14]/75">
+            Press play on any song below to stream directly inline.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <SongCard song={theVessel} index={0} />
-          <SongCard song={heavier} index={1} />
-        </div>
-      </div>
-
-      {/* 4. MOST LOVED: SUNLIT REFLECTIONS */}
-      <div className="scroll-reveal bg-gradient-to-r from-[#FFF5DF] via-[#FFF8F5] to-[#FFF5DF] rounded-[32px] p-8 lg:p-10 border border-[#FFB958]/30 shadow-lg">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-5 space-y-4">
-            <div className="inline-flex items-center gap-1.5 bg-[#D99A36]/20 text-[#7B4400] px-3 py-1 rounded-full text-xs font-mono font-bold">
-              <Heart size={14} className="fill-[#7B4400]" />
-              <span>Community Favorite • 52 Likes • 14 Comments</span>
-            </div>
-            <h3 className="font-serif font-bold text-3xl text-[#7B4400]">
-              Sunlit Reflections
-            </h3>
-            <p className="text-[#432E14]/80 text-sm leading-relaxed">
-              Released in September 2025 with 2,005 plays, 52 likes, and 14 comments. Also streaming on Anghami.
-            </p>
-            <div className="pt-2">
-              <a
-                href="https://play.anghami.com/song/1234296345"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#325769] text-white text-sm font-medium hover:bg-[#25414e] transition-colors"
-              >
-                <span>Listen on Anghami</span>
-                <ExternalLink size={16} />
-              </a>
-            </div>
-          </div>
-          <div className="lg:col-span-7">
-            <SongCard song={sunlit} index={2} />
-          </div>
-        </div>
-      </div>
-
-      {/* 5. FAITH + FAMILY THEMES STRIP */}
-      <div className="scroll-reveal space-y-6">
-        <div className="text-center max-w-2xl mx-auto">
-          <span className="text-xs font-mono text-[#325769] uppercase tracking-wider block mb-1">
-            Core Inspiration
-          </span>
-          <h2 className="font-serif font-bold text-3xl text-[#7B4400]">
-            Faith & Family Themes
-          </h2>
-          <p className="text-sm text-[#432E14]/80 mt-2">
-            The guiding pillars behind every acoustic chord and poetic lyric.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {THEMES.map((theme, idx) => (
-            <div
-              key={idx}
-              className="bg-[#FFF5DF] p-6 rounded-[24px] border border-[#FFB958]/30 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
-            >
-              <div>
-                <div className="w-8 h-8 rounded-full bg-[#FFB958]/20 flex items-center justify-center text-[#7B4400] font-serif font-bold text-sm mb-3">
-                  0{idx + 1}
-                </div>
-                <h3 className="font-serif font-bold text-xl text-[#7B4400] mb-2">
-                  {theme.title}
-                </h3>
-                <p className="text-xs text-[#432E14]/80 leading-relaxed">
-                  {theme.desc}
-                </p>
-              </div>
-            </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {firstBatch.map((track, idx) => (
+            <SongCard key={track.trackNumber} track={track} index={idx + 1} />
           ))}
         </div>
       </div>
 
-      {/* 6. LATEST SONGS ROW */}
+      {/* 5. THEMES STRIP WITH COLOR ACCENTS */}
+      <div className="scroll-reveal space-y-6">
+        <div className="text-center max-w-2xl mx-auto">
+          <span className="text-xs font-mono text-rose-800 uppercase tracking-wider block mb-1">
+            Artistic Pillars
+          </span>
+          <h2 className="font-serif font-bold text-3xl text-[#7B4400]">
+            Themes & Inspiration
+          </h2>
+          <p className="text-sm text-[#432E14]/80 mt-2">
+            Faith, gratitude, and honest craftsmanship woven into progressive-rock movements.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {THEMES.map((theme, idx) => {
+            const themeColors = [
+              'border-amber-400 bg-amber-50/70 text-amber-900',
+              'border-teal-400 bg-teal-50/70 text-teal-900',
+              'border-orange-400 bg-orange-50/70 text-orange-900',
+              'border-violet-400 bg-violet-50/70 text-violet-900',
+            ];
+            return (
+              <div
+                key={idx}
+                className={`p-6 rounded-[24px] border shadow-sm hover:shadow-md transition-all flex flex-col justify-between ${themeColors[idx % themeColors.length]}`}
+              >
+                <div>
+                  <div className="w-8 h-8 rounded-full bg-white/80 shadow-xs flex items-center justify-center font-serif font-bold text-sm mb-3">
+                    0{idx + 1}
+                  </div>
+                  <h3 className="font-serif font-bold text-xl text-[#7B4400] mb-2">
+                    {theme.title}
+                  </h3>
+                  <p className="text-xs text-[#432E14]/85 leading-relaxed">
+                    {theme.desc}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* 6. MORE ALBUM TRACKS (TRACKS 5, 6, 7, 8) */}
       <div className="scroll-reveal space-y-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#FFB958]/30 pb-3">
           <div>
-            <span className="text-xs font-mono text-[#325769] uppercase tracking-wider block mb-1">
-              Catalog Highlight
+            <span className="text-xs font-mono text-purple-800 uppercase tracking-wider block mb-1">
+              Tracks 05 – 08
             </span>
             <h2 className="font-serif font-bold text-3xl text-[#7B4400]">
-              More Original Songs
+              The Journey Continues
             </h2>
           </div>
           <button
             onClick={() => onNavigate('music')}
-            className="text-sm font-medium text-[#7B4400] hover:underline inline-flex items-center gap-1 cursor-pointer"
+            className="text-sm font-medium text-orange-800 hover:text-orange-950 inline-flex items-center gap-1 cursor-pointer font-mono"
           >
-            <span>Browse all 14 tracks</span>
-            <ExternalLink size={14} />
+            <span>View Full Album Catalogue</span>
+            <ArrowRight size={14} />
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
-          {latestSongs.map((song, idx) => (
-            <SongCard key={song.id} song={song} index={idx} />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {secondBatch.map((track, idx) => (
+            <SongCard key={track.trackNumber} track={track} index={idx + 4} />
           ))}
         </div>
       </div>
 
       {/* 7. QUOTE STRIP */}
-      <div className="scroll-reveal bg-gradient-to-r from-[#7B4400] to-[#593100] text-white rounded-[32px] p-10 lg:p-14 text-center shadow-xl relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(#FFB958_1px,transparent_1px)] [background-size:16px_16px] opacity-10 pointer-events-none" />
+      <div className="scroll-reveal bg-gradient-to-r from-[#7B4400] via-orange-900 to-[#593100] text-white rounded-[32px] p-10 lg:p-14 text-center shadow-xl relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(#FFB958_1px,transparent_1px)] [background-size:16px_16px] opacity-15 pointer-events-none" />
         <div className="max-w-2xl mx-auto space-y-4 relative z-10">
-          <div className="w-12 h-12 rounded-full bg-[#FFB958]/20 mx-auto flex items-center justify-center text-[#FFB958]">
+          <div className="w-12 h-12 rounded-full bg-amber-400/20 mx-auto flex items-center justify-center text-amber-300">
             <Sparkles size={24} />
           </div>
-          <blockquote className="font-serif italic text-2xl lg:text-3xl text-[#FFF5DF] leading-relaxed">
+          <blockquote className="font-serif italic text-2xl lg:text-3xl text-amber-100 leading-relaxed">
             "Heavy is the hammer that strikes the nail."
           </blockquote>
-          <div className="font-mono text-xs text-[#FFB958] uppercase tracking-widest">
+          <div className="font-mono text-xs text-amber-300 uppercase tracking-widest">
             Timothy Scott Key • Puyallup, Washington
           </div>
         </div>

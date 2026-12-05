@@ -1,160 +1,152 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Song } from '../data/songs';
-import { Play, Heart, MessageCircle, Clock, Calendar, ExternalLink } from 'lucide-react';
+import { Track } from '../data/songs';
+import { Clock, Play, Disc } from 'lucide-react';
 
 interface SongCardProps {
-  song: Song;
+  track: Track;
   index: number;
 }
 
-export const SongCard: React.FC<SongCardProps> = ({ song, index }) => {
+export const SongCard: React.FC<SongCardProps> = ({ track, index }) => {
   const [imgError, setImgError] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [animatedPlays, setAnimatedPlays] = useState<number | string>(0);
+  const [animatedPlays, setAnimatedPlays] = useState<number>(0);
   const cardRef = useRef<HTMLDivElement>(null);
 
   // Count up plays animation
   useEffect(() => {
-    if (typeof song.plays === 'number') {
-      let start = 0;
-      const end = song.plays;
-      const duration = 1200;
-      const stepTime = Math.abs(Math.floor(duration / end)) || 10;
-      const timer = setInterval(() => {
-        start += Math.ceil(end / 30);
-        if (start >= end) {
-          setAnimatedPlays(end);
-          clearInterval(timer);
-        } else {
-          setAnimatedPlays(start);
-        }
-      }, stepTime);
-      return () => clearInterval(timer);
-    } else {
-      setAnimatedPlays(song.plays);
+    let start = 0;
+    const end = track.plays;
+    if (end === 0 || end === 1 || end <= 5) {
+      setAnimatedPlays(end);
+      return;
     }
-  }, [song.plays]);
+    const duration = 1000;
+    const stepTime = 25;
+    const steps = Math.ceil(duration / stepTime);
+    const increment = end / steps;
+
+    const timer = setInterval(() => {
+      start += increment;
+      if (start >= end) {
+        setAnimatedPlays(end);
+        clearInterval(timer);
+      } else {
+        setAnimatedPlays(Math.floor(start));
+      }
+    }, stepTime);
+
+    return () => clearInterval(timer);
+  }, [track.plays]);
+
+  // Color accents for the 8 tracks
+  const colorBorders = [
+    'from-amber-500 via-orange-400 to-amber-600',
+    'from-teal-500 via-emerald-400 to-teal-600',
+    'from-orange-500 via-rose-500 to-amber-600',
+    'from-rose-500 via-pink-400 to-rose-600',
+    'from-purple-500 via-violet-400 to-purple-600',
+    'from-sky-500 via-cyan-400 to-sky-600',
+    'from-violet-500 via-purple-400 to-violet-600',
+    'from-amber-600 via-yellow-500 to-orange-500',
+  ];
+
+  const pillBgs = [
+    'bg-amber-100 text-amber-900 border-amber-300',
+    'bg-teal-100 text-teal-900 border-teal-300',
+    'bg-orange-100 text-orange-900 border-orange-300',
+    'bg-rose-100 text-rose-900 border-rose-300',
+    'bg-purple-100 text-purple-900 border-purple-300',
+    'bg-sky-100 text-sky-900 border-sky-300',
+    'bg-violet-100 text-violet-900 border-violet-300',
+    'bg-amber-100 text-amber-950 border-amber-400',
+  ];
+
+  const cardGradientBorder = colorBorders[index % colorBorders.length];
+  const pillStyle = pillBgs[index % pillBgs.length];
 
   return (
     <div
       ref={cardRef}
-      className="bg-[#FFF7E8] rounded-[24px] border border-[#FFB958]/30 shadow-md hover:shadow-xl transition-all duration-300 p-6 flex flex-col justify-between group overflow-hidden relative"
+      className="bg-[#FFFDF9] rounded-[24px] border border-[#FFB958]/35 shadow-md hover:shadow-2xl transition-all duration-300 p-6 flex flex-col justify-between group overflow-hidden relative hover:-translate-y-1"
     >
-      {/* Decorative gold frame accent */}
-      <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[#FFB958]/15 to-transparent rounded-bl-full pointer-events-none" />
+      {/* Colorful top gradient stripe */}
+      <div className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${cardGradientBorder}`} />
+
+      {/* Decorative ambient color glow on hover */}
+      <div className="absolute -top-12 -right-12 w-36 h-36 bg-gradient-to-br from-[#FFB958]/20 via-rose-400/10 to-teal-400/10 rounded-full blur-2xl pointer-events-none group-hover:scale-125 transition-transform" />
 
       <div>
-        {/* Top meta row */}
-        <div className="flex items-center justify-between gap-2 mb-4 text-xs font-mono text-[#325769]">
-          <div className="flex items-center gap-1.5">
-            <Calendar size={13} />
-            <span>{song.postedDate}</span>
-          </div>
+        {/* Header row: Track number + Duration + Plays */}
+        <div className="flex items-center justify-between gap-2 mb-4 text-xs font-mono">
           <div className="flex items-center gap-2">
-            <span className="flex items-center gap-1">
-              <Clock size={13} />
-              {song.duration}
+            <span className={`px-2.5 py-0.5 rounded-full font-bold border text-[11px] ${pillStyle}`}>
+              Track 0{track.trackNumber}
             </span>
-            {song.isPlayable && (
-              <span className="bg-[#FFB958]/20 text-[#7B4400] px-2 py-0.5 rounded-full font-bold">
-                {animatedPlays} plays
-              </span>
-            )}
+            <span className="text-[#325769] font-medium flex items-center gap-1">
+              <Clock size={12} className="text-[#845400]" />
+              {track.duration}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {/* Animated Equalizer VU meter bars */}
+            <div className="flex items-end gap-0.5 h-3.5 px-1.5 py-0.5 bg-[#FFF5DF] rounded border border-[#FFB958]/30">
+              <span className="w-0.5 bg-gradient-to-t from-orange-500 to-amber-400 rounded-full h-2 animate-pulse" />
+              <span className="w-0.5 bg-gradient-to-t from-teal-500 to-emerald-400 rounded-full h-3 animate-pulse [animation-delay:150ms]" />
+              <span className="w-0.5 bg-gradient-to-t from-rose-500 to-pink-400 rounded-full h-1.5 animate-pulse [animation-delay:300ms]" />
+              <span className="w-0.5 bg-gradient-to-t from-violet-500 to-purple-400 rounded-full h-2.5 animate-pulse [animation-delay:450ms]" />
+            </div>
+
+            <span className="bg-[#FFF5DF] border border-[#FFB958]/30 text-[#7B4400] font-bold px-2 py-0.5 rounded-md tabular-nums text-[11px]">
+              {animatedPlays} {track.plays === 1 ? 'play' : 'plays'}
+            </span>
           </div>
         </div>
 
-        {/* Title & Note */}
-        <div className="flex items-start gap-4 mb-4">
-          <div className="w-16 h-16 rounded-2xl overflow-hidden shrink-0 border border-[#FFB958]/40 bg-[#FFF5DF] shadow-sm relative group-hover:scale-105 transition-transform">
-            {!imgError && song.coverUrl ? (
+        {/* Track Title and Cover */}
+        <div className="flex items-start gap-4 mb-3">
+          <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden shrink-0 border-2 border-[#FFB958]/50 bg-[#FFF5DF] shadow-md relative group-hover:scale-105 transition-transform duration-500">
+            {!imgError && track.coverUrl ? (
               <img
-                src={song.coverUrl}
-                alt={song.title}
+                src={track.coverUrl}
+                alt={track.title}
                 loading="lazy"
                 referrerPolicy="no-referrer"
                 onError={() => setImgError(true)}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#FFB958] to-[#7B4400] text-white font-serif font-bold text-xl">
-                TK
+              <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#FFB958] via-rose-400 to-[#7B4400] text-white p-2 text-center">
+                <Disc size={20} className="mb-1" />
+                <span className="font-serif font-bold text-xs leading-tight line-clamp-2">{track.title}</span>
               </div>
             )}
           </div>
-          <div>
-            <h3 className="font-serif font-bold text-xl text-[#7B4400] leading-snug group-hover:text-[#845400] transition-colors">
-              {song.title}
+
+          <div className="flex-1 min-w-0">
+            <h3 className="font-serif font-bold text-xl sm:text-2xl text-[#7B4400] leading-snug group-hover:text-[#845400] transition-colors truncate">
+              {track.title}
             </h3>
-            <p className="text-sm text-[#432E14]/80 mt-1 italic">
-              {song.note || "Original acoustic song by Timothy Scott Key"}
+            <p className="text-xs sm:text-sm text-[#432E14]/85 mt-1.5 italic line-clamp-3 leading-relaxed bg-[#FFF8F0] p-2 rounded-xl border border-[#FFB958]/20">
+              "{track.note}"
             </p>
           </div>
         </div>
-
-        {/* Engagement stats (likes / comments) if any */}
-        {(song.likes || song.comments) && (
-          <div className="flex items-center gap-4 text-xs font-mono text-[#7B4400] mb-4 bg-[#FFF5DF] px-3 py-1.5 rounded-xl border border-[#FFB958]/20">
-            {song.likes && (
-              <span className="flex items-center gap-1">
-                <Heart size={14} className="text-[#D99A36] fill-[#D99A36]" />
-                {song.likes} likes
-              </span>
-            )}
-            {song.comments && (
-              <span className="flex items-center gap-1">
-                <MessageCircle size={14} className="text-[#325769]" />
-                {song.comments} comments
-              </span>
-            )}
-          </div>
-        )}
       </div>
 
-      {/* Embedded Player or External Link */}
-      <div className="mt-4 pt-4 border-t border-[#FFB958]/20">
-        {song.isPlayable && song.revisionId ? (
-          <div className="rounded-xl overflow-hidden shadow-sm bg-white/50">
-            <iframe
-              src={`https://www.bandlab.com/embed/?id=${song.revisionId}`}
-              width="100%"
-              height="202"
-              frameBorder="0"
-              allowFullScreen
-              title={song.title}
-              className="w-full rounded-xl"
-            />
-          </div>
-        ) : (
-          <div className="p-4 bg-[#FFF5DF] rounded-2xl border border-[#FFB958]/30 flex flex-col items-center text-center gap-2">
-            <p className="text-xs text-[#432E14]">
-              Not streaming here — hear it on BandLab
-            </p>
-            <a
-              href={`https://www.bandlab.com/timothy733/${song.slug}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#7B4400] text-white text-xs font-medium hover:bg-[#845400] transition-colors"
-            >
-              <span>Listen on BandLab</span>
-              <ExternalLink size={13} />
-            </a>
-          </div>
-        )}
-
-        {/* Track Page Link */}
-        {song.slug && song.isPlayable && (
-          <div className="mt-3 flex justify-end">
-            <a
-              href={`https://www.bandlab.com/timothy733/${song.slug}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs font-mono text-[#325769] hover:text-[#7B4400] inline-flex items-center gap-1 transition-colors"
-            >
-              <span>View BandLab track source</span>
-              <ExternalLink size={12} />
-            </a>
-          </div>
-        )}
+      {/* Real BandLab Embed Iframe (plays inline) */}
+      <div className="mt-4 pt-3 border-t border-[#FFB958]/25">
+        <div className="rounded-xl overflow-hidden shadow-sm bg-white border border-[#FFB958]/20">
+          <iframe
+            src={`https://www.bandlab.com/embed/?id=${track.revisionId}`}
+            width="100%"
+            height="202"
+            frameBorder="0"
+            allowFullScreen
+            title={`${track.title} by Timothy Key on BandLab`}
+            className="w-full rounded-xl"
+          />
+        </div>
       </div>
     </div>
   );

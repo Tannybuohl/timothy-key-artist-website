@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { PROFILE_IMAGE, QUOTES } from '../data/songs';
-import { MapPin, Calendar, Heart, Music, Sparkles, User, Award, CheckCircle } from 'lucide-react';
+import { PROFILE_IMAGE, QUOTES, ALBUM } from '../data/songs';
+import { MapPin, User, Disc, Sparkles } from 'lucide-react';
 import gsap from 'gsap';
 
 export const About: React.FC = () => {
@@ -32,9 +32,9 @@ export const About: React.FC = () => {
       {/* 1. HERO */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-7 space-y-6">
-          <div className="inline-flex items-center gap-2 bg-[#FFF5DF] border border-[#FFB958]/40 px-4 py-1.5 rounded-full text-xs font-mono text-[#7B4400]">
-            <User size={14} className="text-[#D99A36]" />
-            <span>Artist Biography & Journey</span>
+          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500/15 via-rose-500/15 to-teal-500/15 border border-amber-400/50 px-4 py-1.5 rounded-full text-xs font-mono text-[#7B4400] shadow-sm">
+            <User size={14} className="text-orange-600" />
+            <span className="font-bold">Artist Biography • Puyallup, WA</span>
           </div>
 
           <h1 className="font-serif font-bold text-4xl lg:text-6xl text-[#7B4400] tracking-tight">
@@ -45,216 +45,200 @@ export const About: React.FC = () => {
             Solo singer-songwriter, guitarist, vocalist, songwriter from Puyallup, Washington.
           </p>
 
-          <p className="text-[#432E14]/80 text-lg leading-relaxed">
-            Timothy Key is a solo singer-songwriter from Puyallup, Washington. His account began in March 2025, he has 233 followers on BandLab, and faith, gratitude, and family are central themes in his songs.
+          <p className="text-[#432E14]/85 text-lg leading-relaxed">
+            Timothy Key is a solo singer-songwriter from Puyallup, Washington. His account began in March 2025, he has 233 followers on BandLab, and faith, gratitude and family are central themes in his songs.
           </p>
+
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <span className="px-3.5 py-1 rounded-full text-xs font-mono bg-amber-100 text-amber-900 border border-amber-300">
+              Guitar, vocals, songwriting
+            </span>
+            <span className="px-3.5 py-1 rounded-full text-xs font-mono bg-teal-100 text-teal-900 border border-teal-300">
+              He plays his own instruments
+            </span>
+            <span className="px-3.5 py-1 rounded-full text-xs font-mono bg-rose-100 text-rose-900 border border-rose-300">
+              Album 'Caliber .37' Out Now
+            </span>
+          </div>
         </div>
 
         <div className="lg:col-span-5 flex justify-center">
-          <div className="relative w-full max-w-md rounded-[28px] overflow-hidden border-4 border-[#FFB958] shadow-xl bg-[#FFF5DF]">
+          <div className="relative w-full max-w-md rounded-[28px] overflow-hidden border-4 border-amber-400 shadow-xl bg-[#FFF5DF]">
             <img
               src={PROFILE_IMAGE}
               alt="Timothy Key portrait"
+              loading="lazy"
               referrerPolicy="no-referrer"
               className="w-full h-[420px] object-cover"
             />
-            <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#7B4400] via-[#7B4400]/40 to-transparent p-6 text-white">
+            <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#7B4400] via-[#7B4400]/50 to-transparent p-6 text-white">
               <div className="font-serif text-xl font-bold">Timothy Scott Key</div>
-              <p className="text-xs font-mono text-[#FFF5DF] mt-0.5">Puyallup, Washington, USA</p>
+              <p className="text-xs font-mono text-amber-200 mt-0.5">Puyallup, Washington, USA</p>
             </div>
           </div>
         </div>
       </div>
 
       {/* 2. WHO HE IS */}
-      <div className="scroll-reveal bg-[#FFF5DF] rounded-[32px] p-8 lg:p-12 border border-[#FFB958]/30 shadow-lg space-y-8">
+      <div className="scroll-reveal bg-gradient-to-br from-[#FFF5DF] via-[#FFF8F0] to-[#FFEFE4] rounded-[32px] p-8 lg:p-12 border-2 border-amber-300/60 shadow-lg space-y-8">
         <div className="max-w-2xl">
-          <span className="text-xs font-mono text-[#325769] uppercase tracking-wider block mb-1">
+          <span className="text-xs font-mono text-orange-800 uppercase tracking-wider block mb-1">
             Artistic Identity
           </span>
           <h2 className="font-serif font-bold text-3xl text-[#7B4400]">
-            Solo Artist & Guitarist, Vocalist, Songwriter
+            Solo Artist & Musician
           </h2>
-          <p className="text-[#432E14]/80 text-base mt-2 leading-relaxed">
+          <p className="text-[#432E14]/85 text-base mt-2 leading-relaxed">
             There is no backing band. Timothy writes his own songs, and plays his own instruments.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-[#FFF8F5] p-6 rounded-2xl border border-[#FFB958]/20 space-y-2">
-            <div className="w-10 h-10 rounded-xl bg-[#FFB958]/20 flex items-center justify-center text-[#7B4400] font-bold">
+          <div className="bg-[#FFFDF9] p-6 rounded-2xl border-2 border-amber-200 shadow-sm space-y-2 hover:border-amber-400 transition-colors">
+            <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center font-bold font-mono">
               01
             </div>
             <h3 className="font-serif font-bold text-xl text-[#7B4400]">Guitarist</h3>
-            <p className="text-xs text-[#432E14]/80">
-              Playing acoustic guitar and instrumental arrangements.
+            <p className="text-xs text-[#432E14]/80 leading-relaxed">
+              Playing acoustic and progressive electric guitar lines across original compositions.
             </p>
           </div>
 
-          <div className="bg-[#FFF8F5] p-6 rounded-2xl border border-[#FFB958]/20 space-y-2">
-            <div className="w-10 h-10 rounded-xl bg-[#FFB958]/20 flex items-center justify-center text-[#7B4400] font-bold">
+          <div className="bg-[#FFFDF9] p-6 rounded-2xl border-2 border-teal-200 shadow-sm space-y-2 hover:border-teal-400 transition-colors">
+            <div className="w-10 h-10 rounded-xl bg-teal-100 text-teal-900 flex items-center justify-center font-bold font-mono">
               02
             </div>
             <h3 className="font-serif font-bold text-xl text-[#7B4400]">Vocalist</h3>
-            <p className="text-xs text-[#432E14]/80">
-              Performing original vocal lines across acoustic recordings.
+            <p className="text-xs text-[#432E14]/80 leading-relaxed">
+              Performing sincere vocal melodies with personal lyrical phrasing and devotion.
             </p>
           </div>
 
-          <div className="bg-[#FFF8F5] p-6 rounded-2xl border border-[#FFB958]/20 space-y-2">
-            <div className="w-10 h-10 rounded-xl bg-[#FFB958]/20 flex items-center justify-center text-[#7B4400] font-bold">
+          <div className="bg-[#FFFDF9] p-6 rounded-2xl border-2 border-rose-200 shadow-sm space-y-2 hover:border-rose-400 transition-colors">
+            <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-900 flex items-center justify-center font-bold font-mono">
               03
             </div>
             <h3 className="font-serif font-bold text-xl text-[#7B4400]">Songwriter</h3>
-            <p className="text-xs text-[#432E14]/80">
-              Writing his own songs and recording independently.
+            <p className="text-xs text-[#432E14]/80 leading-relaxed">
+              Writing his own songs, arranging progressive chord progressions and thematic albums.
             </p>
           </div>
         </div>
       </div>
 
       {/* 3. PUYALLUP, WASHINGTON */}
-      <div className="scroll-reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#FFF7E8] rounded-[32px] p-8 lg:p-12 border border-[#FFB958]/30">
+      <div className="scroll-reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#FFF7E8] rounded-[32px] p-8 lg:p-12 border-2 border-amber-300/50">
         <div className="lg:col-span-6 space-y-4">
-          <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#325769]">
-            <MapPin size={16} className="text-[#D99A36]" />
-            <span>Washington Roots</span>
+          <div className="inline-flex items-center gap-1.5 text-xs font-mono text-teal-800 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">
+            <MapPin size={15} className="text-teal-600" />
+            <span>Puyallup, Washington, USA</span>
           </div>
           <h2 className="font-serif font-bold text-3xl text-[#7B4400]">
             Puyallup, Washington, USA
           </h2>
-          <p className="text-[#432E14]/80 leading-relaxed">
+          <p className="text-[#432E14]/85 leading-relaxed">
             Puyallup, Washington, USA.
           </p>
         </div>
-        <div className="lg:col-span-6 bg-[#FFF5DF] p-6 rounded-2xl border border-[#FFB958]/30 space-y-3">
-          <div className="font-serif font-bold text-lg text-[#7B4400]">Community & Connection</div>
-          <p className="text-xs text-[#432E14]/80 leading-relaxed">
+        <div className="lg:col-span-6 bg-[#FFFDF9] p-6 rounded-2xl border border-amber-300 space-y-3 shadow-xs">
+          <div className="font-serif font-bold text-lg text-[#7B4400]">BandLab Community</div>
+          <p className="text-xs text-[#432E14]/85 leading-relaxed">
             Timothy is a solo singer-songwriter from Puyallup, Washington; his account began in March 2025; he has 233 followers on BandLab; faith, gratitude and family are central themes in his songs.
           </p>
         </div>
       </div>
 
-      {/* 4. FAITH + FAMILY THEMES */}
+      {/* 4. FAITH & FAMILY THEMES */}
       <div className="scroll-reveal space-y-6">
         <div className="text-center max-w-2xl mx-auto">
           <h2 className="font-serif font-bold text-3xl text-[#7B4400]">
-            Faith & Family Values
+            Central Themes
           </h2>
           <p className="text-sm text-[#432E14]/80 mt-2">
             Faith, gratitude and family are central themes in his songs.
           </p>
         </div>
 
-        <div className="bg-[#FFF5DF] rounded-[28px] p-8 border border-[#FFB958]/30 grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="space-y-3">
-            <h3 className="font-serif font-bold text-2xl text-[#7B4400]">Faith & Devotion</h3>
-            <p className="text-sm text-[#432E14]/80 leading-relaxed">
-              "I pray for the innocent lives lost all over the World." Timothy's music frequently reflects sincere prayer and praise.
+        <div className="bg-[#FFFDF9] rounded-[28px] p-8 border-2 border-amber-300/40 grid grid-cols-1 md:grid-cols-2 gap-8 shadow-sm">
+          <div className="space-y-3 p-4 rounded-2xl bg-amber-50/60 border border-amber-200">
+            <h3 className="font-serif font-bold text-2xl text-[#7B4400]">Faith & Grace</h3>
+            <p className="text-sm text-[#432E14]/85 leading-relaxed">
+              "We're all Earthen vessels of the potter's hand, be wary of what you put in your vessel." Scripture, devotion, and gratitude remain central pillars throughout his compositions.
             </p>
           </div>
-          <div className="space-y-3">
+          <div className="space-y-3 p-4 rounded-2xl bg-teal-50/60 border border-teal-200">
             <h3 className="font-serif font-bold text-2xl text-[#7B4400]">Family & Craft</h3>
-            <p className="text-sm text-[#432E14]/80 leading-relaxed">
-              Honoring familial ties—such as poetic lyric contributions from Brandon Key—and valuing honest work and open heart.
+            <p className="text-sm text-[#432E14]/85 leading-relaxed">
+              Honoring familial bonds, personal reflections on life's evolving chapters, and dedicated work with his own hands and instruments.
             </p>
           </div>
         </div>
       </div>
 
-      {/* 5. HIS OWN WORDS (QUOTES) */}
+      {/* 5. IN HIS OWN WORDS */}
       <div className="scroll-reveal space-y-6">
         <div className="text-center">
           <h2 className="font-serif font-bold text-3xl text-[#7B4400]">
             In His Own Words
           </h2>
           <p className="text-sm text-[#432E14]/80 mt-1">
-            Authentic quotes from Timothy's track notes and profile descriptions.
+            Authentic quotes from Timothy's track notes and verified descriptions.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {QUOTES.map((quote, idx) => (
-            <div
-              key={idx}
-              className="bg-[#FFF5DF] p-6 rounded-[24px] border border-[#FFB958]/30 shadow-sm flex flex-col justify-between space-y-4 relative"
-            >
-              <div className="text-[#FFB958] font-serif text-4xl">“</div>
-              <p className="font-serif italic text-lg text-[#7B4400]">
-                {quote}
-              </p>
-              <div className="text-xs font-mono text-[#325769] pt-2 border-t border-[#FFB958]/20">
-                — Timothy Scott Key
+          {QUOTES.map((quote, idx) => {
+            const quoteBorders = ['border-amber-300', 'border-teal-300', 'border-rose-300'];
+            return (
+              <div
+                key={idx}
+                className={`bg-[#FFFDF9] p-6 rounded-[24px] border-2 ${quoteBorders[idx % quoteBorders.length]} shadow-sm flex flex-col justify-between space-y-4 relative`}
+              >
+                <div className="text-orange-400 font-serif text-4xl">“</div>
+                <p className="font-serif italic text-lg text-[#7B4400] leading-snug">
+                  {quote}
+                </p>
+                <div className="text-xs font-mono text-[#325769] pt-2 border-t border-amber-100">
+                  — Timothy Scott Key
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
-      {/* 6. COLLABORATORS */}
-      <div className="scroll-reveal bg-[#FFF5DF] rounded-[32px] p-8 lg:p-10 border border-[#FFB958]/30 shadow-md space-y-6">
-        <h2 className="font-serif font-bold text-2xl text-[#7B4400]">
-          Collaborators & Supporters
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-[#FFF8F5] p-6 rounded-2xl border border-[#FFB958]/20 space-y-2">
-            <div className="font-serif font-bold text-xl text-[#7B4400]">Brandon Key</div>
-            <p className="text-xs text-[#432E14]/80">
-              Lyrics in poem form written by Brandon Key.
-            </p>
-          </div>
-          <div className="bg-[#FFF8F5] p-6 rounded-2xl border border-[#FFB958]/20 space-y-2">
-            <div className="font-serif font-bold text-xl text-[#7B4400]">4lexf</div>
-            <p className="text-xs text-[#432E14]/80">
-              Produced by 4lexf, with Doni Morales. Timothy is featured, not the main artist.
-            </p>
-          </div>
-          <div className="bg-[#FFF8F5] p-6 rounded-2xl border border-[#FFB958]/20 space-y-2">
-            <div className="font-serif font-bold text-xl text-[#7B4400]">Doni Morales</div>
-            <p className="text-xs text-[#432E14]/80">
-              Produced by 4lexf, with Doni Morales. Timothy is featured, not the main artist.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* 7. THE JOURNEY SINCE MARCH 2025 (TIMELINE) */}
+      {/* 6. TIMELINE / CHRONOLOGY */}
       <div className="scroll-reveal space-y-8">
         <div>
-          <span className="text-xs font-mono text-[#325769] uppercase tracking-wider block mb-1">
-            Chronology
+          <span className="text-xs font-mono text-purple-900 uppercase tracking-wider block mb-1">
+            Verified Milestones
           </span>
           <h2 className="font-serif font-bold text-3xl text-[#7B4400]">
-            The Journey Since March 2025
+            Chronology & Releases
           </h2>
         </div>
 
         <div className="space-y-4">
-          <div className="bg-[#FFF5DF] p-6 rounded-2xl border border-[#FFB958]/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="bg-[#FFFDF9] p-6 rounded-2xl border-2 border-teal-200 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
             <div>
-              <span className="text-xs font-mono text-[#325769] font-bold">March 2025</span>
-              <h3 className="font-serif font-bold text-xl text-[#7B4400] mt-1">Account Creation & Early Songs</h3>
-              <p className="text-xs text-[#432E14]/80 mt-1">Timothy Key joined BandLab in March 2025.</p>
+              <span className="text-xs font-mono text-teal-800 font-bold">March 2025</span>
+              <h3 className="font-serif font-bold text-xl text-[#7B4400] mt-1">Account Creation</h3>
+              <p className="text-xs text-[#432E14]/85 mt-1">Timothy Key joined BandLab in March 2025 as a solo singer-songwriter.</p>
             </div>
-            <span className="bg-[#FFB958]/20 text-[#7B4400] px-3 py-1 rounded-full text-xs font-mono">Milestone</span>
+            <span className="bg-teal-100 text-teal-900 border border-teal-300 px-3 py-1 rounded-full text-xs font-mono whitespace-nowrap">
+              Account Started
+            </span>
           </div>
 
-          <div className="bg-[#FFF5DF] p-6 rounded-2xl border border-[#FFB958]/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="bg-[#FFFDF9] p-6 rounded-2xl border-2 border-amber-300 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
             <div>
-              <span className="text-xs font-mono text-[#325769] font-bold">August — September 2025</span>
-              <h3 className="font-serif font-bold text-xl text-[#7B4400] mt-1">Acoustic Releases</h3>
-              <p className="text-xs text-[#432E14]/80 mt-1">Released tracks such as "Save A Wretch", "Sunlit Reflections", and "Calloused Hands, Open Heart".</p>
+              <span className="text-xs font-mono text-amber-800 font-bold">5 December 2026</span>
+              <h3 className="font-serif font-bold text-xl text-[#7B4400] mt-1">Album Release: 'Caliber .37'</h3>
+              <p className="text-xs text-[#432E14]/85 mt-1">Released his 8-track progressive-rock album 'Caliber .37' on BandLab (about 38:21 total duration).</p>
             </div>
-            <span className="bg-[#FFB958]/20 text-[#7B4400] px-3 py-1 rounded-full text-xs font-mono">Releases</span>
-          </div>
-
-          <div className="bg-[#FFF5DF] p-6 rounded-2xl border border-[#FFB958]/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-              <span className="text-xs font-mono text-[#325769] font-bold">November — December 2026</span>
-              <h3 className="font-serif font-bold text-xl text-[#7B4400] mt-1">Recent Releases</h3>
-              <p className="text-xs text-[#432E14]/80 mt-1">Released "The Vessel" and "Heavier".</p>
-            </div>
-            <span className="bg-[#FFB958]/20 text-[#7B4400] px-3 py-1 rounded-full text-xs font-mono">Recent</span>
+            <span className="bg-amber-100 text-amber-900 border border-amber-400 px-3 py-1 rounded-full text-xs font-mono whitespace-nowrap font-bold">
+              New Album Out Now
+            </span>
           </div>
         </div>
       </div>

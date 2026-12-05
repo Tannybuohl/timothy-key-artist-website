@@ -54,9 +54,9 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#FFF8F5] text-[#432E14] font-sans selection:bg-[#FFB958]/30 selection:text-[#7B4400] relative">
       {/* Gold Scroll Progress Bar at very top */}
-      <div className="fixed top-0 left-0 right-0 h-1 z-50 bg-[#FFF5DF]">
+      <div className="fixed top-0 left-0 right-0 h-1.5 z-50 bg-[#FFF5DF]">
         <div
-          className="h-full bg-gradient-to-r from-[#FFB958] to-[#7B4400] transition-all duration-150"
+          className="h-full bg-gradient-to-r from-amber-400 via-rose-500 to-teal-500 transition-all duration-150"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
