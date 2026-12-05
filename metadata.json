@@ -1,0 +1,6 @@
+{
+  "name": "Timothy Key — Artist Website",
+  "description": "Official solo singer-songwriter website of Timothy Key from Puyallup, Washington, USA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

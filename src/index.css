@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #FFF8F5;
+    color: #432E14;
+    font-family: 'PT Sans', sans-serif;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Crimson Pro', serif;
+  }
+}
+
+.font-serif {
+  font-family: 'Crimson Pro', serif;
+}
+
+.font-sans {
+  font-family: 'PT Sans', sans-serif;
+}
+
+.font-mono {
+  font-family: 'Source Code Pro', monospace;
+}
+
+/* Custom warm scrollbar & animations */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF5DF;
+}
+::-webkit-scrollbar-thumb {
+  background: #FFB958;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D99A36;
+}
