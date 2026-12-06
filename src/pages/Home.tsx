@@ -122,7 +122,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
             <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#7B4400] via-[#7B4400]/60 to-transparent p-6 text-white">
               <div className="font-serif text-2xl font-bold">Timothy Scott Key</div>
               <p className="text-xs font-mono text-amber-200 mt-1">
-                "Heavy is the hammer that strikes the nail."
+                "Caliber .37 isn't an album, It's an experience"
               </p>
             </div>
           </div>
