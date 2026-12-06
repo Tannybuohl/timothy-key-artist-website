@@ -47,11 +47,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             onClick={() => handleNavClick('home')}
             className="flex items-center gap-3 text-left group cursor-pointer focus:outline-none"
           >
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#FFB958] via-orange-500 to-[#7B4400] flex items-center justify-center text-white font-serif font-bold text-xl shadow-md group-hover:scale-105 group-hover:shadow-orange-300 transition-all">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#FFB958] via-orange-500 to-[#7B4400] flex items-center justify-center text-white font-blackletter text-xl shadow-md group-hover:scale-105 group-hover:shadow-orange-300 transition-all">
               TK
             </div>
             <div>
-              <span className="font-serif font-bold text-xl tracking-tight text-[#7B4400] block group-hover:text-orange-800 transition-colors">
+              <span className="font-blackletter text-2xl tracking-wide text-[#7B4400] block group-hover:text-orange-800 transition-colors">
                 Timothy Key
               </span>
               <span className="text-[11px] font-mono text-[#325769] tracking-wider uppercase block">

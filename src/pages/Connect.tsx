@@ -41,7 +41,7 @@ export const Connect: React.FC = () => {
           <span className="font-bold">Official Channels & Contact</span>
         </div>
         <h1 className="font-serif font-bold text-4xl lg:text-6xl text-[#7B4400] tracking-tight">
-          Connect with Timothy Key
+          Connect with <span className="font-blackletter tracking-normal">Timothy Key</span>
         </h1>
         <p className="text-xl text-[#325769] font-medium">
           Follow official profiles, stream 'Caliber .37', or reach out directly.

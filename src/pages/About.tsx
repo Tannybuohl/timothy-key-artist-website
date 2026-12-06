@@ -38,7 +38,7 @@ export const About: React.FC = () => {
           </div>
 
           <h1 className="font-serif font-bold text-4xl lg:text-6xl text-[#7B4400] tracking-tight">
-            About Timothy Key
+            About <span className="font-blackletter tracking-normal">Timothy Key</span>
           </h1>
 
           <p className="text-xl text-[#325769] font-medium">
