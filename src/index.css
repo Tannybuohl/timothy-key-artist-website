@@ -24,6 +24,10 @@
   font-family: 'Source Code Pro', monospace;
 }
 
+.font-cinzel {
+  font-family: 'Cinzel', 'Crimson Pro', Georgia, serif;
+}
+
 /* Custom warm scrollbar & animations */
 ::-webkit-scrollbar {
   width: 8px;
