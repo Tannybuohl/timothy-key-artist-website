@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { TRACKS, PROFILE_IMAGE, ALBUM, THEMES } from '../data/songs';
+import { PROFILE_IMAGE, ALBUM, THEMES } from '../data/songs';
+import { useLiveTracks } from '../hooks/useLiveTracks';
 import { SongCard } from '../components/SongCard';
 import { ExternalLink, Sparkles, MapPin, Disc, Radio, Clock, ArrowRight } from 'lucide-react';
 import gsap from 'gsap';
@@ -41,10 +42,10 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
       );
     });
   }, []);
-
-  const leadTrack = TRACKS[0]; // Earthen Vessel
-  const firstBatch = TRACKS.slice(1, 4); // WUTB, Heavier, OD@AT
-  const secondBatch = TRACKS.slice(4, 8); // Fragment Memories, The Seeker, Pages of Time, Eyes Full Of Grace
+  const tracks = useLiveTracks();
+  const leadTrack = tracks[0]; // Earthen Vessel
+  const firstBatch = tracks.slice(1, 4); // WUTB, Heavier, OD@AT
+  const secondBatch = tracks.slice(4, 8); // Fragment Memories, The Seeker, Pages of Time, Eyes Full Of Grace
 
   return (
     <div className="pt-28 pb-20 px-6 lg:px-12 max-w-7xl mx-auto space-y-24">
