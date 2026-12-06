@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { TRACKS, ALBUM, APPLE_MUSIC_ARTIST_URL, DEEZER_ALBUM_URL } from '../data/songs';
+import { ALBUM, APPLE_MUSIC_ARTIST_URL, DEEZER_ALBUM_URL } from '../data/songs';
+import { useLiveTracks } from '../hooks/useLiveTracks';
 import { SongCard } from '../components/SongCard';
 import { SpotifyLogo, DeezerLogo, BandLabLogo } from '../components/PlatformLogos';
 import { Disc, ExternalLink, Clock, Sparkles, Music as MusicIcon, Info } from 'lucide-react';
@@ -7,6 +8,7 @@ import gsap from 'gsap';
 
 export const Music: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const tracks = useLiveTracks();
 
   useEffect(() => {
     const sections = document.querySelectorAll('.scroll-reveal');
@@ -158,7 +160,7 @@ export const Music: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {TRACKS.map((track, index) => (
+          {tracks.map((track, index) => (
             <SongCard key={track.trackNumber} track={track} index={index} />
           ))}
         </div>
@@ -174,7 +176,7 @@ export const Music: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {TRACKS.map((t, idx) => (
+          {tracks.map((t, idx) => (
             <div
               key={t.trackNumber}
               className="p-4 rounded-2xl bg-[#FFF8F0] border border-amber-200/70 space-y-2 flex flex-col justify-between"
