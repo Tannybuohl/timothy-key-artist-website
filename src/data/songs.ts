@@ -2,6 +2,7 @@ export interface Track {
   trackNumber: number;
   title: string;
   plays: number;
+  revisionId: string; // BandLab revision id — matches this track in BandLab's album API
   duration: string;
   spotifyId: string;
   coverUrl: string;
@@ -31,6 +32,7 @@ export const TRACKS: Track[] = [
     trackNumber: 1,
     title: "Earthen Vessel",
     plays: 358,
+    revisionId: "23e616f6-5898-46d5-a600-eaa99e707942",
     duration: "6:13",
     spotifyId: "1dz9uiAHIB0Z36z2yJ2p8w",
     coverUrl: "https://bl-prod-images.azureedge.net/v1.3/tracks/74227645-efdc-4516-829e-98daa7c3187a/",
@@ -42,6 +44,7 @@ export const TRACKS: Track[] = [
     trackNumber: 2,
     title: "WUTB",
     plays: 1,
+    revisionId: "ab432aa2-2df1-4723-9929-f891e6349c78",
     duration: "4:17",
     spotifyId: "1hN1kJ6FOKyD7pSQcthOzH",
     coverUrl: "https://bl-prod-images.azureedge.net/v1.3/tracks/5b6c1679-e37b-4477-b6cd-93d28c89450f/",
@@ -53,6 +56,7 @@ export const TRACKS: Track[] = [
     trackNumber: 3,
     title: "Heavier",
     plays: 356,
+    revisionId: "4ff0492e-183f-498c-a5cb-5f238000db83",
     duration: "1:43",
     spotifyId: "3xWAeeTMn054BL1vRUm2Bt",
     coverUrl: "https://bl-prod-images.azureedge.net/v1.3/tracks/9b5a651f-9961-481f-9de6-1662f52e3e0c/",
@@ -64,6 +68,7 @@ export const TRACKS: Track[] = [
     trackNumber: 4,
     title: "OD@AT",
     plays: 5,
+    revisionId: "6cb8dfad-b045-4ed2-838a-472e09a45537",
     duration: "4:24",
     spotifyId: "6n6mHoyi9vJ6x0n33PfIDY",
     coverUrl: "https://bl-prod-images.azureedge.net/v1.3/tracks/16471808-de15-4b18-95c8-3731381665ee/",
@@ -75,6 +80,7 @@ export const TRACKS: Track[] = [
     trackNumber: 5,
     title: "Fragment Memories",
     plays: 5,
+    revisionId: "05cecc9a-f294-4bb7-89e4-4c1774b4817c",
     duration: "5:11",
     spotifyId: "1XgmnlnuQzsjzHgYXBBWFJ",
     coverUrl: "https://bl-prod-images.azureedge.net/v1.3/tracks/b86d77eb-49ec-4746-b3b0-156a610a7704/",
@@ -86,6 +92,7 @@ export const TRACKS: Track[] = [
     trackNumber: 6,
     title: "The Seeker",
     plays: 2,
+    revisionId: "c4bddda9-f782-4b71-85b4-c5344b1aabf8",
     duration: "5:22",
     spotifyId: "7rbCpKQg72IufJaA0kmUyB",
     coverUrl: "https://bl-prod-images.azureedge.net/v1.3/tracks/1ef23fa3-033e-4403-9133-cfde87ad6bee/",
@@ -97,6 +104,7 @@ export const TRACKS: Track[] = [
     trackNumber: 7,
     title: "Pages of Time",
     plays: 2,
+    revisionId: "6def74ad-bf08-4835-a0da-3e641dd7869d",
     duration: "4:59",
     spotifyId: "5337QXkrrfI940KfSEfJzE",
     coverUrl: "https://bl-prod-images.azureedge.net/v1.3/tracks/2b92c3b7-5659-4544-a708-b71f0ed84465/",
@@ -108,6 +116,7 @@ export const TRACKS: Track[] = [
     trackNumber: 8,
     title: "Eyes Full Of Grace",
     plays: 1,
+    revisionId: "f62e3951-5246-4d78-8bb3-6a6b003ab808",
     duration: "6:11",
     spotifyId: "3EbeJCJFzA56PEKvhozn38",
     coverUrl: "https://bl-prod-images.azureedge.net/v1.3/tracks/b2c90f9e-fe19-42c1-a456-cc90a953fb13/",
