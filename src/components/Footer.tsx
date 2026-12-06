@@ -16,11 +16,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         {/* Col 1: Bio & Location */}
         <div className="md:col-span-2 space-y-4">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#FFB958] via-orange-500 to-[#7B4400] flex items-center justify-center text-white font-blackletter text-lg shadow-md">
+            <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#FFB958] via-orange-500 to-[#7B4400] flex items-center justify-center text-white font-serif font-bold text-lg shadow-md">
               TK
             </div>
             <div>
-              <span className="font-blackletter text-2xl tracking-wide text-[#7B4400] block">
+              <span className="font-serif font-bold text-2xl text-[#7B4400] block">
                 Timothy Key
               </span>
               <span className="text-xs font-mono text-[#325769]">
