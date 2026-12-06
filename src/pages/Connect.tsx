@@ -61,36 +61,27 @@ export const Connect: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {/* BandLab Card */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Spotify Card */}
           <div className="bg-[#FFFDF9] rounded-[28px] p-8 border-2 border-amber-300 shadow-md flex flex-col justify-between space-y-6 hover:border-amber-500 transition-colors">
             <div className="space-y-3">
               <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center font-bold text-xl shadow-md">
-                BL
+                SP
               </div>
-              <h3 className="font-serif font-bold text-2xl text-[#7B4400]">BandLab</h3>
+              <h3 className="font-serif font-bold text-2xl text-[#7B4400]">Spotify</h3>
               <p className="text-xs text-[#432E14]/80 leading-relaxed">
-                Home of new progressive-rock album 'Caliber .37' (8 tracks, released 5 Dec 2026), artist playlist 'cool songs', community comments, direct messaging, and 233 followers.
+                Stream the new progressive-rock album 'Caliber .37' by Timothy Scott Key — released 5 December 2026 via DistroKid — now streaming on Spotify, Apple Music and Amazon Music.
               </p>
             </div>
-            <div className="space-y-2 pt-2">
+            <div className="pt-2">
               <a
                 href={ALBUM.albumUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-full bg-gradient-to-r from-amber-500 via-orange-600 to-[#7B4400] text-white text-sm font-medium hover:from-amber-600 hover:to-orange-700 shadow-sm transition-all"
               >
-                <span>Listen to 'Caliber .37' on BandLab</span>
+                <span>Listen to 'Caliber .37' on Spotify</span>
                 <ExternalLink size={16} />
-              </a>
-              <a
-                href="https://www.bandlab.com/timothy733"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-full bg-[#FFF5DF] border border-amber-300 text-[#7B4400] text-xs font-mono hover:bg-amber-100 transition-colors"
-              >
-                <span>Visit BandLab Artist Profile</span>
-                <ExternalLink size={14} />
               </a>
             </div>
           </div>
@@ -103,7 +94,7 @@ export const Connect: React.FC = () => {
               </div>
               <h3 className="font-serif font-bold text-2xl text-[#7B4400]">Apple Music</h3>
               <p className="text-xs text-[#432E14]/80 leading-relaxed">
-                Artist page for Timothy Scott Key featuring his older singles catalog. (Note: DistroKid upload for 'Caliber .37' is still pending, so the new album is not on Apple Music).
+                Artist page for Timothy Scott Key — 'Caliber .37' (released 5 December 2026 via DistroKid) and his earlier singles are streaming on Apple Music.
               </p>
             </div>
             <div className="pt-2">
@@ -113,7 +104,31 @@ export const Connect: React.FC = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-full bg-[#325769] text-white text-sm font-medium hover:bg-[#25414e] shadow-sm transition-colors"
               >
-                <span>Apple Music (Older Singles)</span>
+                <span>Open Apple Music Artist Page</span>
+                <ExternalLink size={16} />
+              </a>
+            </div>
+          </div>
+
+          {/* BandLab Card */}
+          <div className="bg-[#FFFDF9] rounded-[28px] p-8 border-2 border-rose-300 shadow-md flex flex-col justify-between space-y-6 hover:border-rose-500 transition-colors">
+            <div className="space-y-3">
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500 to-[#7B4400] text-white flex items-center justify-center font-bold text-xl shadow-md">
+                BL
+              </div>
+              <h3 className="font-serif font-bold text-2xl text-[#7B4400]">BandLab</h3>
+              <p className="text-xs text-[#432E14]/80 leading-relaxed">
+                Official BandLab profile for Timothy Key, artist playlist 'cool songs', community comments, direct messaging, and 233 followers.
+              </p>
+            </div>
+            <div className="pt-2">
+              <a
+                href="https://www.bandlab.com/timothy733"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-full bg-[#7B4400] text-white text-sm font-medium hover:bg-orange-800 shadow-sm transition-colors"
+              >
+                <span>Visit BandLab Artist Profile</span>
                 <ExternalLink size={16} />
               </a>
             </div>
@@ -193,14 +208,14 @@ export const Connect: React.FC = () => {
           <div className="bg-[#FFF8F0] p-5 rounded-2xl border border-rose-200/80 space-y-1">
             <h4 className="font-serif font-bold text-lg text-[#7B4400]">Where can I stream the songs?</h4>
             <p className="text-xs leading-relaxed text-[#432E14]/80">
-              8 tracks from the new album 'Caliber .37' stream right here with embedded BandLab players. The full album is also accessible directly on BandLab.
+              8 tracks from 'Caliber .37' stream right here with embedded Spotify players.
             </p>
           </div>
 
           <div className="bg-[#FFF8F0] p-5 rounded-2xl border border-purple-200/80 space-y-1">
-            <h4 className="font-serif font-bold text-lg text-[#7B4400]">Is 'Caliber .37' available on Spotify or Apple Music?</h4>
+            <h4 className="font-serif font-bold text-lg text-[#7B4400]">Where is 'Caliber .37' available to stream?</h4>
             <p className="text-xs leading-relaxed text-[#432E14]/80">
-              DistroKid upload is still pending, so 'Caliber .37' is currently exclusive to BandLab.
+              Released 5 December 2026 via DistroKid — now streaming on Spotify, Apple Music and Amazon Music.
             </p>
           </div>
         </div>

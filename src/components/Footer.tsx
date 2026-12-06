@@ -29,7 +29,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </div>
           </div>
           <p className="text-sm text-[#432E14]/85 leading-relaxed max-w-md">
-            Solo singer-songwriter, guitarist, vocalist, and songwriter from Puyallup, Washington. New progressive-rock album <strong>'Caliber .37'</strong> out now on BandLab (8 tracks).
+            Solo singer-songwriter, guitarist, vocalist, and songwriter from Puyallup, Washington. New progressive-rock album <strong>'Caliber .37'</strong> — Released 5 December 2026 via DistroKid — now streaming on Spotify, Apple Music and Amazon Music (8 tracks).
           </p>
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-amber-100 text-amber-900 border border-amber-300">
@@ -86,7 +86,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-orange-700 font-bold hover:text-orange-900 transition-colors"
               >
-                <span>'Caliber .37' on BandLab</span>
+                <span>'Caliber .37' on Spotify</span>
                 <ExternalLink size={14} />
               </a>
             </li>
@@ -108,7 +108,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 hover:text-[#7B4400] transition-colors"
               >
-                <span>Apple Music (Older Singles)</span>
+                <span>Apple Music Artist Page</span>
                 <ExternalLink size={14} />
               </a>
             </li>

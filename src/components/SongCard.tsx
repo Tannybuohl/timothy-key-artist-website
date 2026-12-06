@@ -134,16 +134,19 @@ export const SongCard: React.FC<SongCardProps> = ({ track, index }) => {
         </div>
       </div>
 
-      {/* Real BandLab Embed Iframe (plays inline) */}
+      {/* Real Spotify Embed Iframe (plays inline) */}
       <div className="mt-4 pt-3 border-t border-[#FFB958]/25">
-        <div className="rounded-xl overflow-hidden shadow-sm bg-white border border-[#FFB958]/20">
+        <div className="rounded-xl overflow-hidden shadow-sm bg-black/5 border border-[#FFB958]/20">
           <iframe
-            src={`https://www.bandlab.com/embed/?id=${track.revisionId}`}
+            style={{ borderRadius: '12px' }}
+            src={`https://open.spotify.com/embed/track/${track.spotifyId}?utm_source=generator&theme=0`}
             width="100%"
-            height="202"
+            height="152"
             frameBorder="0"
             allowFullScreen
-            title={`${track.title} by Timothy Key on BandLab`}
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            title={`${track.title} by Timothy Scott Key on Spotify`}
             className="w-full rounded-xl"
           />
         </div>

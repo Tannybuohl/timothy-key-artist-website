@@ -234,7 +234,7 @@ export const About: React.FC = () => {
             <div>
               <span className="text-xs font-mono text-amber-800 font-bold">5 December 2026</span>
               <h3 className="font-serif font-bold text-xl text-[#7B4400] mt-1">Album Release: 'Caliber .37'</h3>
-              <p className="text-xs text-[#432E14]/85 mt-1">Released his 8-track progressive-rock album 'Caliber .37' on BandLab (about 38:21 total duration).</p>
+              <p className="text-xs text-[#432E14]/85 mt-1">Released his 8-track progressive-rock album 'Caliber .37' via DistroKid — now streaming on Spotify, Apple Music and Amazon Music (about 38:21 total duration).</p>
             </div>
             <span className="bg-amber-100 text-amber-900 border border-amber-400 px-3 py-1 rounded-full text-xs font-mono whitespace-nowrap font-bold">
               New Album Out Now

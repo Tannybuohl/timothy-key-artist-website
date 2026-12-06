@@ -151,7 +151,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
                 className="w-full aspect-square object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6 text-white font-mono text-xs">
-                <span>Open Album on BandLab ↗</span>
+                <span>Open Album on Spotify ↗</span>
               </div>
             </a>
           </div>
@@ -186,12 +186,12 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
                 {ALBUM.totalDuration}
               </span>
               <span className="px-3 py-1 bg-violet-100 text-violet-900 rounded-lg border border-violet-200">
-                Platform: BandLab Exclusive
+                Spotify, Apple Music & Amazon Music
               </span>
             </div>
 
             <p className="text-[#432E14]/85 text-base leading-relaxed">
-              Timothy Key's new progressive-rock album 'Caliber .37' features 8 interconnected original compositions spanning 38 minutes of dynamic guitar work, introspective songwriting, and rich atmospheric arrangements.
+              Timothy Scott Key's new progressive-rock album 'Caliber .37' features 8 interconnected original compositions spanning 38 minutes of dynamic guitar work, introspective songwriting, and rich atmospheric arrangements.
             </p>
 
             <div className="p-3.5 bg-amber-50 rounded-xl border border-amber-200 text-xs text-[#432E14]/80">
@@ -205,7 +205,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
                 rel="noopener noreferrer"
                 className="px-6 py-3 rounded-full bg-gradient-to-r from-amber-500 via-orange-600 to-[#7B4400] text-white text-sm font-medium hover:from-amber-600 hover:to-orange-700 shadow-md transition-all inline-flex items-center gap-2"
               >
-                <span>View Full Album on BandLab</span>
+                <span>Listen to Album on Spotify</span>
                 <ExternalLink size={16} />
               </a>
               <button

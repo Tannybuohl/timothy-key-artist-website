@@ -43,7 +43,7 @@ export const Music: React.FC = () => {
           Every song plays right here — press play on any track.
         </p>
         <p className="text-sm text-[#432E14]/85 leading-relaxed max-w-2xl mx-auto">
-          Explore Timothy Key's new progressive-rock album 'Caliber .37' alongside his musical journey. All 8 tracks feature full inline BandLab embed players below.
+          Explore Timothy Scott Key's new progressive-rock album 'Caliber .37' alongside his musical journey. All 8 tracks feature full inline Spotify embed players below.
         </p>
       </div>
 
@@ -71,7 +71,7 @@ export const Music: React.FC = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6 text-white">
                 <span className="font-serif text-2xl font-bold">Caliber .37</span>
-                <span className="font-mono text-xs text-amber-300 mt-1">Open Album on BandLab ↗</span>
+                <span className="font-mono text-xs text-amber-300 mt-1">Open Album on Spotify ↗</span>
               </div>
             </a>
           </div>
@@ -114,14 +114,14 @@ export const Music: React.FC = () => {
             </div>
 
             <p className="text-sm text-[#432E14]/85 leading-relaxed">
-              'Caliber .37' represents a bold sonic evolution into progressive-rock, featuring interconnected tracks ranging from heavy acoustic drive to contemplative, lyrical prayers. Every track was written, arranged, and performed by Timothy Key.
+              'Caliber .37' represents a bold sonic evolution into progressive-rock, featuring interconnected tracks ranging from heavy acoustic drive to contemplative, lyrical prayers. Every track was written, arranged, and performed by Timothy Scott Key.
             </p>
 
-            {/* DistroKid Pending Notice */}
+            {/* DistroKid Release Notice */}
             <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300 flex items-start gap-3 text-xs text-[#432E14]/80">
               <Info size={16} className="text-amber-700 shrink-0 mt-0.5" />
               <div>
-                <strong>Streaming Platform Status:</strong> DistroKid upload is still pending, so the album is currently exclusive to BandLab. It is not yet available on Spotify or Apple Music.
+                <strong>Streaming Platform Status:</strong> Released 5 December 2026 via DistroKid — now streaming on Spotify, Apple Music and Amazon Music.
               </div>
             </div>
 
@@ -132,7 +132,7 @@ export const Music: React.FC = () => {
                 rel="noopener noreferrer"
                 className="px-6 py-3 rounded-full bg-gradient-to-r from-amber-500 via-orange-600 to-[#7B4400] text-white text-sm font-medium hover:from-amber-600 hover:to-orange-700 shadow-md transition-all inline-flex items-center gap-2"
               >
-                <span>Listen to Album on BandLab</span>
+                <span>Listen to Album on Spotify</span>
                 <ExternalLink size={16} />
               </a>
             </div>
@@ -148,7 +148,7 @@ export const Music: React.FC = () => {
               The 8 Album Tracks
             </h2>
             <p className="text-sm text-[#432E14]/80 mt-1">
-              BandLab album order. Every track has an inline player, duration, real cover, and play count.
+              Album track order. Every track has an inline Spotify player, duration, real cover, and play count.
             </p>
           </div>
           <div className="text-xs font-mono text-teal-800 font-bold bg-teal-50 px-3 py-1 rounded-full border border-teal-200">
@@ -197,18 +197,18 @@ export const Music: React.FC = () => {
         </div>
       </div>
 
-      {/* 5. OLDER SINGLES ARCHIVE NOTE (Apple Music artist link strictly for older singles) */}
+      {/* 5. APPLE MUSIC ARTIST PROFILE */}
       <div className="scroll-reveal bg-[#FFF5DF] rounded-[32px] p-8 lg:p-10 border border-[#FFB958]/30 shadow-sm space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <span className="text-xs font-mono text-purple-900 font-bold uppercase tracking-wider block mb-1">
-              Earlier Releases Archive
+              Streaming Platforms
             </span>
             <h3 className="font-serif font-bold text-2xl text-[#7B4400]">
-              Older Singles on Apple Music
+              Streaming on Apple Music
             </h3>
             <p className="text-sm text-[#432E14]/80 mt-1 max-w-xl">
-              Timothy Key's verified Apple Music artist profile hosts his earlier singles. ('Caliber .37' is not on Apple Music — its DistroKid upload is pending).
+              Timothy Scott Key's Apple Music artist profile — 'Caliber .37' (released 5 December 2026 via DistroKid) and his earlier singles are streaming on Apple Music.
             </p>
           </div>
           <a
@@ -223,15 +223,15 @@ export const Music: React.FC = () => {
         </div>
       </div>
 
-      {/* 6. LISTEN ELSEWHERE / BANDLAB PLATFORM */}
+      {/* 6. LISTEN ELSEWHERE / SPOTIFY & BANDLAB */}
       <div className="scroll-reveal grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-[24px] border-2 border-amber-300 text-center space-y-3">
           <div className="w-12 h-12 rounded-full bg-orange-500 text-white mx-auto flex items-center justify-center font-bold text-lg shadow-sm">
-            BL
+            SP
           </div>
-          <h4 className="font-serif font-bold text-xl text-[#7B4400]">'Caliber .37' Album Hub</h4>
+          <h4 className="font-serif font-bold text-xl text-[#7B4400]">'Caliber .37' on Spotify</h4>
           <p className="text-xs text-[#432E14]/80 max-w-sm mx-auto">
-            Direct BandLab album playlist containing all 8 progressive-rock compositions.
+            Released 5 December 2026 via DistroKid — now streaming on Spotify, Apple Music and Amazon Music.
           </p>
           <a
             href={ALBUM.albumUrl}
@@ -239,7 +239,7 @@ export const Music: React.FC = () => {
             rel="noopener noreferrer"
             className="inline-block px-6 py-2.5 rounded-full bg-[#7B4400] text-white text-xs font-medium hover:bg-orange-800 transition-colors shadow-sm"
           >
-            Open Album on BandLab
+            Open Album on Spotify
           </a>
         </div>
 
