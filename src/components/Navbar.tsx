@@ -86,7 +86,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
           {/* Primary Action Button */}
           <div className="hidden md:flex items-center gap-4">
             <a
-              href="https://www.bandlab.com/timothy733"
+              href="https://www.bandlab.com/timothyscottkey733"
               target="_blank"
               rel="noopener noreferrer"
               className="px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-500 via-orange-600 to-[#7B4400] text-white font-medium text-sm shadow-md hover:shadow-lg hover:from-amber-600 hover:to-orange-700 transition-all transform hover:-translate-y-0.5 whitespace-nowrap"
@@ -126,7 +126,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             })}
             <div className="pt-6">
               <a
-                href="https://www.bandlab.com/timothy733"
+                href="https://www.bandlab.com/timothyscottkey733"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-amber-500 via-orange-600 to-[#7B4400] text-white font-medium text-base shadow-lg"

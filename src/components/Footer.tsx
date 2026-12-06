@@ -103,7 +103,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </li>
             <li>
               <a
-                href="https://www.bandlab.com/timothy733"
+                href="https://www.bandlab.com/timothyscottkey733"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 hover:text-[#7B4400] transition-colors"
@@ -137,12 +137,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         </div>
         <div>
           <a
-            href="https://www.bandlab.com/timothy733"
+            href="https://www.bandlab.com/timothyscottkey733"
             target="_blank"
             rel="noopener noreferrer"
             className="text-[#7B4400] hover:text-orange-700 hover:underline inline-flex items-center gap-1 font-bold"
           >
-            https://www.bandlab.com/timothy733 <ExternalLink size={12} />
+            https://www.bandlab.com/timothyscottkey733 <ExternalLink size={12} />
           </a>
         </div>
       </div>

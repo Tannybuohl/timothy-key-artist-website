@@ -273,7 +273,7 @@ export const Music: React.FC = () => {
             </p>
           </div>
           <a
-            href="https://www.bandlab.com/timothy733"
+            href="https://www.bandlab.com/timothyscottkey733"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block px-6 py-2.5 rounded-full bg-teal-800 text-white text-xs font-medium hover:bg-teal-900 transition-colors shadow-sm"

@@ -140,7 +140,7 @@ export const Connect: React.FC = () => {
             </div>
             <div className="pt-2">
               <a
-                href="https://www.bandlab.com/timothy733"
+                href="https://www.bandlab.com/timothyscottkey733"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-full bg-[#7B4400] text-white text-sm font-medium hover:bg-orange-800 shadow-sm transition-colors"
@@ -164,7 +164,7 @@ export const Connect: React.FC = () => {
         </p>
         <div className="pt-2">
           <a
-            href="https://www.bandlab.com/timothy733"
+            href="https://www.bandlab.com/timothyscottkey733"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#7B4400] text-white text-sm font-medium hover:bg-[#845400] shadow-sm transition-colors"
