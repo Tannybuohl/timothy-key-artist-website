@@ -66,7 +66,7 @@ export const Connect: React.FC = () => {
           {/* Spotify Card */}
           <div className="bg-[#FFFDF9] rounded-[28px] p-8 border-2 border-amber-300 shadow-md flex flex-col justify-between space-y-6 hover:border-amber-500 transition-colors">
             <div className="space-y-3">
-              <SpotifyLogo className="w-14 h-14 shadow-md rounded-full" />
+              <SpotifyLogo />
               <h3 className="font-serif font-bold text-2xl text-[#7B4400]">Spotify</h3>
               <p className="text-xs text-[#432E14]/80 leading-relaxed">
                 Stream the new progressive-rock album 'Caliber .37' by Timothy Scott Key — released 5 December 2026 via DistroKid — now streaming on Spotify, Apple Music and Deezer.
@@ -88,7 +88,7 @@ export const Connect: React.FC = () => {
           {/* Apple Music Card */}
           <div className="bg-[#FFFDF9] rounded-[28px] p-8 border-2 border-teal-300 shadow-md flex flex-col justify-between space-y-6 hover:border-teal-500 transition-colors">
             <div className="space-y-3">
-              <AppleMusicLogo className="w-14 h-14 shadow-md rounded-2xl" />
+              <AppleMusicLogo />
               <h3 className="font-serif font-bold text-2xl text-[#7B4400]">Apple Music</h3>
               <p className="text-xs text-[#432E14]/80 leading-relaxed">
                 Artist page for Timothy Scott Key — 'Caliber .37' (released 5 December 2026 via DistroKid) and his earlier singles are streaming on Apple Music.
@@ -110,7 +110,7 @@ export const Connect: React.FC = () => {
           {/* Deezer Card */}
           <div className="bg-[#FFFDF9] rounded-[28px] p-8 border-2 border-purple-300 shadow-md flex flex-col justify-between space-y-6 hover:border-purple-500 transition-colors">
             <div className="space-y-3">
-              <DeezerLogo className="w-14 h-14 shadow-md rounded-2xl" />
+              <DeezerLogo />
               <h3 className="font-serif font-bold text-2xl text-[#7B4400]">Deezer</h3>
               <p className="text-xs text-[#432E14]/80 leading-relaxed">
                 Stream 'Caliber .37' (8 tracks) by Timothy Scott Key live on Deezer.
@@ -132,7 +132,7 @@ export const Connect: React.FC = () => {
           {/* BandLab Card */}
           <div className="bg-[#FFFDF9] rounded-[28px] p-8 border-2 border-rose-300 shadow-md flex flex-col justify-between space-y-6 hover:border-rose-500 transition-colors">
             <div className="space-y-3">
-              <BandLabLogo className="w-14 h-14 shadow-md rounded-2xl" />
+              <BandLabLogo />
               <h3 className="font-serif font-bold text-2xl text-[#7B4400]">BandLab</h3>
               <p className="text-xs text-[#432E14]/80 leading-relaxed">
                 Official BandLab profile for Timothy Key, artist playlist 'cool songs', community comments, direct messaging, and 233 followers.

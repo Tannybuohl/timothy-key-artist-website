@@ -1,127 +1,141 @@
 import React from 'react';
 
-interface LogoProps {
+interface IconProps {
   className?: string;
 }
 
-export const SpotifyLogo: React.FC<LogoProps> = ({ className = 'w-14 h-14' }) => (
-  <svg
-    viewBox="0 0 48 48"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    aria-label="Spotify"
-    role="img"
+export const SpotifyLogo: React.FC<IconProps> = ({ className = '' }) => (
+  <div
+    className={`w-[72px] h-[72px] rounded-2xl bg-[#FFF5DF] border border-[#FFB958]/45 flex items-center justify-center shrink-0 ${className}`}
   >
-    <circle cx="24" cy="24" r="22" fill="#1DB954" />
-    <path
-      d="M14.2 19.2C20.6 17.3 29.8 17.7 35.1 20.9"
-      stroke="#FFFFFF"
-      strokeWidth="3.2"
-      strokeLinecap="round"
-    />
-    <path
-      d="M15.6 25.1C20.9 23.5 28.4 23.9 32.9 26.6"
-      stroke="#FFFFFF"
-      strokeWidth="2.8"
-      strokeLinecap="round"
-    />
-    <path
-      d="M17.1 30.6C21.4 29.3 27.1 29.7 30.8 31.9"
-      stroke="#FFFFFF"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-    />
-  </svg>
+    <svg
+      viewBox="0 0 56 56"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="w-14 h-14"
+      aria-label="Spotify"
+      role="img"
+    >
+      <circle cx="28" cy="28" r="19" stroke="#8a5a1e" strokeWidth="1.8" />
+      <path
+        d="M18.5 23.5C24.5 21.5 31.8 21.9 37.5 25"
+        stroke="#8a5a1e"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M20 28.8C25 27.2 31 27.6 35.5 30"
+        stroke="#8a5a1e"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M21.5 33.8C25.5 32.5 30.2 32.8 33.6 34.8"
+        stroke="#8a5a1e"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  </div>
 );
 
-export const AppleMusicLogo: React.FC<LogoProps> = ({ className = 'w-14 h-14' }) => (
-  <svg
-    viewBox="0 0 48 48"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    aria-label="Apple Music"
-    role="img"
+export const AppleMusicLogo: React.FC<IconProps> = ({ className = '' }) => (
+  <div
+    className={`w-[72px] h-[72px] rounded-2xl bg-[#FFF5DF] border border-[#FFB958]/45 flex items-center justify-center shrink-0 ${className}`}
   >
-    <defs>
-      <linearGradient id="appleMusicGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#FA57C1" />
-        <stop offset="100%" stopColor="#FC3C44" />
-      </linearGradient>
-    </defs>
-    <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#appleMusicGrad)" />
-    {/* Minimalist Apple silhouette with music note inside */}
-    <path
-      d="M28.6 10.2C27.4 11.7 25.6 12.6 23.9 12.4C23.6 10.6 24.6 8.8 25.8 7.5C27 6.2 28.9 5.3 30.5 5.2C30.7 7.1 29.9 8.8 28.6 10.2Z"
-      fill="#FFFFFF"
-    />
-    <path
-      d="M34.2 21.8C34.1 18.2 37.1 16.4 37.3 16.3C35.6 13.8 32.9 13.5 32 13.4C29.8 13.2 27.6 14.7 26.5 14.7C25.3 14.7 23.6 13.4 21.7 13.5C19.3 13.5 17 14.9 15.8 17.1C13.2 21.5 15.1 28 17.6 31.6C18.8 33.4 20.3 35.4 22.2 35.3C24 35.2 24.8 34.1 27 34.1C29.2 34.1 29.9 35.3 31.8 35.3C33.8 35.2 35 33.5 36.2 31.7C37.6 29.6 38.2 27.6 38.2 27.5C38.1 27.4 34.3 26 34.2 21.8Z"
-      fill="#FFFFFF"
-    />
-    {/* Cutout music note in brand red/pink */}
-    <path
-      d="M29.4 18.5V27.4C29.4 28.8 28.1 29.9 26.6 29.9C25.1 29.9 23.9 28.9 23.9 27.6C23.9 26.3 25.1 25.3 26.6 25.3C27.2 25.3 27.7 25.5 28.1 25.8V21.1L22.5 22.4V28.7C22.5 30.1 21.2 31.2 19.7 31.2C18.2 31.2 17 30.2 17 28.9C17 27.6 18.2 26.6 19.7 26.6C20.3 26.6 20.8 26.8 21.2 27.1V20.4L29.4 18.5Z"
-      fill="#FC3C44"
-    />
-  </svg>
+    <svg
+      viewBox="0 0 56 56"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="w-14 h-14"
+      aria-label="Apple Music"
+      role="img"
+    >
+      {/* Leaf on top */}
+      <path
+        d="M29.8 14.5C28.7 15.8 27.1 16.5 25.5 16.4C25.3 14.7 26.2 13.1 27.3 11.9C28.4 10.7 30.1 10 31.6 9.9C31.8 11.6 31.0 13.2 29.8 14.5Z"
+        stroke="#8a5a1e"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Apple silhouette with bite on the right */}
+      <path
+        d="M28 18.8C30.3 18.8 32.1 17.4 34.8 17.5C37.2 17.6 39.8 18.8 41.2 20.9C38.4 22.6 37.9 26.2 39.4 28.9C40.1 30.2 41.3 31.1 42.6 31.6C41.7 34.4 40.3 37.4 38.6 39.8C37.2 41.7 35.7 43.7 33.4 43.7C31.4 43.7 30.4 42.4 28 42.4C25.6 42.4 24.4 43.7 22.6 43.7C20.3 43.7 18.7 41.6 17.3 39.6C14.6 35.6 12.8 29.2 14.9 24.1C16.3 20.6 19.6 17.6 23.2 17.5C25.5 17.4 26.6 18.8 28 18.8Z"
+        stroke="#8a5a1e"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Beamed music note inside the apple */}
+      <circle cx="23.2" cy="34.6" r="2.2" stroke="#8a5a1e" strokeWidth="1.8" />
+      <circle cx="32.2" cy="32.6" r="2.2" stroke="#8a5a1e" strokeWidth="1.8" />
+      <path
+        d="M25.4 34.6V24.8L34.4 22.8V32.6"
+        stroke="#8a5a1e"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  </div>
 );
 
-export const BandLabLogo: React.FC<LogoProps> = ({ className = 'w-14 h-14' }) => (
-  <svg
-    viewBox="0 0 48 48"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    aria-label="BandLab"
-    role="img"
+export const BandLabLogo: React.FC<IconProps> = ({ className = '' }) => (
+  <div
+    className={`w-[72px] h-[72px] rounded-2xl bg-[#FFF5DF] border border-[#FFB958]/45 flex items-center justify-center shrink-0 ${className}`}
   >
-    <rect x="2" y="2" width="44" height="44" rx="12" fill="#F12C2C" />
-    {/* BandLab stylized geometric sound-loop mark */}
-    <path
-      d="M16 14V34M22 11V37M28 16.5C31.8 16.5 34.5 19.1 34.5 22.5C34.5 25.9 31.8 28.5 28 28.5H22M28.5 28.5C32.2 28.5 35 30.9 35 34.2"
-      stroke="#FFFFFF"
-      strokeWidth="3.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <circle cx="16" cy="24" r="2.2" fill="#FFFFFF" />
-  </svg>
+    <svg
+      viewBox="0 0 56 56"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="w-14 h-14"
+      aria-label="BandLab"
+      role="img"
+    >
+      {/* BandLab stylised B / sound-wave mark */}
+      <path
+        d="M17.5 16.5C17.5 13.7 20.4 12 24.8 12.2C31.2 12.5 35.5 15.8 35.5 20.4C35.5 23.4 33.4 25.4 30.2 26.3C35.2 27.3 38.8 30.3 38.8 35.2C38.8 40.4 34.2 44 27.2 44C21.2 44 17.5 40.7 17.5 36.2V16.5Z"
+        stroke="#8a5a1e"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Inner upper sound-wave curve & lower loop */}
+      <path
+        d="M22.5 22.2C24.2 20.2 27.5 20.2 29.2 22.2C30.3 23.5 29.6 25.4 27.4 25.8L17.5 27.2"
+        stroke="#8a5a1e"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="27.6" cy="34.8" r="4.3" stroke="#8a5a1e" strokeWidth="1.8" />
+    </svg>
+  </div>
 );
 
-export const DeezerLogo: React.FC<LogoProps> = ({ className = 'w-14 h-14' }) => (
-  <svg
-    viewBox="0 0 48 48"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    aria-label="Deezer"
-    role="img"
+export const DeezerLogo: React.FC<IconProps> = ({ className = '' }) => (
+  <div
+    className={`w-[72px] h-[72px] rounded-2xl bg-[#FFF5DF] border border-[#FFB958]/45 flex items-center justify-center shrink-0 ${className}`}
   >
-    <rect x="2" y="2" width="44" height="44" rx="12" fill="#191922" />
-    {/* Deezer colorful equalizer-bars mark */}
-    {/* Column 1 - Purple / Pink */}
-    <rect x="9" y="31" width="5" height="3.2" rx="1" fill="#A238FF" />
-    <rect x="9" y="26.5" width="5" height="3.2" rx="1" fill="#FF0092" />
-    {/* Column 2 - Pink / Coral */}
-    <rect x="15.2" y="31" width="5" height="3.2" rx="1" fill="#FF0092" />
-    <rect x="15.2" y="26.5" width="5" height="3.2" rx="1" fill="#FF3A6E" />
-    <rect x="15.2" y="22" width="5" height="3.2" rx="1" fill="#FF6E30" />
-    {/* Column 3 - Orange / Yellow */}
-    <rect x="21.4" y="31" width="5" height="3.2" rx="1" fill="#FF6E30" />
-    <rect x="21.4" y="26.5" width="5" height="3.2" rx="1" fill="#FF9E1B" />
-    <rect x="21.4" y="22" width="5" height="3.2" rx="1" fill="#FFCC00" />
-    <rect x="21.4" y="17.5" width="5" height="3.2" rx="1" fill="#FFE600" />
-    {/* Column 4 - Yellow / Green-Cyan */}
-    <rect x="27.6" y="31" width="5" height="3.2" rx="1" fill="#FFCC00" />
-    <rect x="27.6" y="26.5" width="5" height="3.2" rx="1" fill="#7FD836" />
-    <rect x="27.6" y="22" width="5" height="3.2" rx="1" fill="#00C7F2" />
-    {/* Column 5 - Cyan / Purple */}
-    <rect x="33.8" y="31" width="5" height="3.2" rx="1" fill="#00C7F2" />
-    <rect x="33.8" y="26.5" width="5" height="3.2" rx="1" fill="#4672FF" />
-    <rect x="33.8" y="22" width="5" height="3.2" rx="1" fill="#A238FF" />
-    <rect x="33.8" y="17.5" width="5" height="3.2" rx="1" fill="#D54FFF" />
-    <rect x="33.8" y="13" width="5" height="3.2" rx="1" fill="#FF0092" />
-  </svg>
+    <svg
+      viewBox="0 0 56 56"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="w-14 h-14"
+      aria-label="Deezer"
+      role="img"
+    >
+      {/* Current Deezer equalizer-heart mark: two taller lobes, deep top-centre dip, tapered bottom tip */}
+      <line x1="12" y1="20" x2="12" y2="28" stroke="#8a5a1e" strokeWidth="1.8" strokeLinecap="round" />
+      <line x1="16" y1="15" x2="16" y2="33.5" stroke="#8a5a1e" strokeWidth="1.8" strokeLinecap="round" />
+      <line x1="20" y1="13.5" x2="20" y2="37.5" stroke="#8a5a1e" strokeWidth="1.8" strokeLinecap="round" />
+      <line x1="24" y1="17.5" x2="24" y2="41" stroke="#8a5a1e" strokeWidth="1.8" strokeLinecap="round" />
+      <line x1="28" y1="22.5" x2="28" y2="44.5" stroke="#8a5a1e" strokeWidth="1.8" strokeLinecap="round" />
+      <line x1="32" y1="17.5" x2="32" y2="41" stroke="#8a5a1e" strokeWidth="1.8" strokeLinecap="round" />
+      <line x1="36" y1="13.5" x2="36" y2="37.5" stroke="#8a5a1e" strokeWidth="1.8" strokeLinecap="round" />
+      <line x1="40" y1="15" x2="40" y2="33.5" stroke="#8a5a1e" strokeWidth="1.8" strokeLinecap="round" />
+      <line x1="44" y1="20" x2="44" y2="28" stroke="#8a5a1e" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  </div>
 );

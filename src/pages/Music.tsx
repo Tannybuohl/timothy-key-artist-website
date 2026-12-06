@@ -228,7 +228,7 @@ export const Music: React.FC = () => {
       <div className="scroll-reveal grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-[24px] border-2 border-amber-300 text-center space-y-3 flex flex-col justify-between items-center">
           <div className="space-y-3 flex flex-col items-center">
-            <SpotifyLogo className="w-12 h-12 shadow-sm rounded-full" />
+            <SpotifyLogo />
             <h4 className="font-serif font-bold text-xl text-[#7B4400]">'Caliber .37' on Spotify</h4>
             <p className="text-xs text-[#432E14]/80 max-w-sm mx-auto">
               Released 5 December 2026 via DistroKid — now streaming on Spotify, Apple Music and Deezer.
@@ -246,7 +246,7 @@ export const Music: React.FC = () => {
 
         <div className="bg-gradient-to-br from-purple-50 to-rose-50 p-6 rounded-[24px] border-2 border-purple-300 text-center space-y-3 flex flex-col justify-between items-center">
           <div className="space-y-3 flex flex-col items-center">
-            <DeezerLogo className="w-12 h-12 shadow-sm rounded-xl" />
+            <DeezerLogo />
             <h4 className="font-serif font-bold text-xl text-[#7B4400]">'Caliber .37' on Deezer</h4>
             <p className="text-xs text-[#432E14]/80 max-w-sm mx-auto">
               All 8 tracks of 'Caliber .37' by Timothy Scott Key streaming live on Deezer.
@@ -264,7 +264,7 @@ export const Music: React.FC = () => {
 
         <div className="bg-gradient-to-br from-teal-50 to-sky-50 p-6 rounded-[24px] border-2 border-teal-300 text-center space-y-3 flex flex-col justify-between items-center">
           <div className="space-y-3 flex flex-col items-center">
-            <BandLabLogo className="w-12 h-12 shadow-sm rounded-xl" />
+            <BandLabLogo />
             <h4 className="font-serif font-bold text-xl text-[#7B4400]">Timothy Key BandLab Profile</h4>
             <p className="text-xs text-[#432E14]/80 max-w-sm mx-auto">
               Connect directly with Timothy, leave comments on tracks, and follow his musical creations.
