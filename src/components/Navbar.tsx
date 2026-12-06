@@ -47,12 +47,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             onClick={() => handleNavClick('home')}
             className="flex items-center gap-3 text-left group cursor-pointer focus:outline-none"
           >
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#FFB958] via-orange-500 to-[#7B4400] flex items-center justify-center text-white font-serif font-bold text-xl shadow-md group-hover:scale-105 group-hover:shadow-orange-300 transition-all">
-              TK
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#FFB958] via-orange-500 to-[#7B4400] flex items-center justify-center text-white font-serif font-bold text-sm tracking-tight shadow-md group-hover:scale-105 group-hover:shadow-orange-300 transition-all shrink-0">
+              TSK
             </div>
             <div>
-              <span className="font-serif font-bold text-xl tracking-tight text-[#7B4400] block group-hover:text-orange-800 transition-colors">
-                Timothy Key
+              <span className="font-serif font-bold text-lg sm:text-xl tracking-tight text-[#7B4400] block group-hover:text-orange-800 transition-colors whitespace-nowrap">
+                Timothy Scott Key
               </span>
               <span className="text-[11px] font-mono text-[#325769] tracking-wider uppercase block">
                 Puyallup, WA

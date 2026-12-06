@@ -38,7 +38,7 @@ export const About: React.FC = () => {
           </div>
 
           <h1 className="font-serif font-bold text-4xl lg:text-6xl text-[#7B4400] tracking-tight">
-            About Timothy Key
+            About Timothy Scott Key
           </h1>
 
           <p className="text-xl text-[#325769] font-medium">
@@ -46,7 +46,7 @@ export const About: React.FC = () => {
           </p>
 
           <p className="text-[#432E14]/85 text-lg leading-relaxed">
-            Timothy Key is a solo singer-songwriter from Puyallup, Washington. His account began in March 2025, he has 233 followers on BandLab, and faith, gratitude and family are central themes in his songs.
+            Timothy Scott Key is a solo singer-songwriter from Puyallup, Washington. His account began in March 2025, he has 233 followers on BandLab, and faith, gratitude and family are central themes in his songs.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -66,7 +66,7 @@ export const About: React.FC = () => {
           <div className="relative w-full max-w-md rounded-[28px] overflow-hidden border-4 border-amber-400 shadow-xl bg-[#FFF5DF]">
             <img
               src={PROFILE_IMAGE}
-              alt="Timothy Key portrait"
+              alt="Timothy Scott Key portrait"
               loading="lazy"
               referrerPolicy="no-referrer"
               className="w-full h-[420px] object-cover"
@@ -223,7 +223,7 @@ export const About: React.FC = () => {
             <div>
               <span className="text-xs font-mono text-teal-800 font-bold">March 2025</span>
               <h3 className="font-serif font-bold text-xl text-[#7B4400] mt-1">Account Creation</h3>
-              <p className="text-xs text-[#432E14]/85 mt-1">Timothy Key joined BandLab in March 2025 as a solo singer-songwriter.</p>
+              <p className="text-xs text-[#432E14]/85 mt-1">Timothy Scott Key joined BandLab in March 2025 as a solo singer-songwriter.</p>
             </div>
             <span className="bg-teal-100 text-teal-900 border border-teal-300 px-3 py-1 rounded-full text-xs font-mono whitespace-nowrap">
               Account Started

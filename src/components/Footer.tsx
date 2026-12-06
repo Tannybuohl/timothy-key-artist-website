@@ -16,12 +16,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         {/* Col 1: Bio & Location */}
         <div className="md:col-span-2 space-y-4">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#FFB958] via-orange-500 to-[#7B4400] flex items-center justify-center text-white font-serif font-bold text-lg shadow-md">
-              TK
+            <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#FFB958] via-orange-500 to-[#7B4400] flex items-center justify-center text-white font-serif font-bold text-sm tracking-tight shadow-md shrink-0">
+              TSK
             </div>
             <div>
               <span className="font-serif font-bold text-2xl text-[#7B4400] block">
-                Timothy Key
+                Timothy Scott Key
               </span>
               <span className="text-xs font-mono text-[#325769]">
                 Puyallup, Washington, USA
@@ -130,10 +130,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       {/* Bottom Bar: Exact required lines */}
       <div className="max-w-7xl mx-auto pt-8 border-t border-[#FFB958]/30 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#432E14]/80">
         <div>
-          Timothy Key — Puyallup, Washington
+          Timothy Scott Key — Puyallup, Washington
         </div>
         <div>
-          © 2026 Timothy Key
+          © 2026 Timothy Scott Key
         </div>
         <div>
           <a

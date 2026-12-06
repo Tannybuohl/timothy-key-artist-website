@@ -58,8 +58,8 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
           </div>
 
           <div className="hero-anim space-y-2">
-            <h1 className="font-cinzel font-bold text-5xl lg:text-7xl text-[#7B4400] tracking-tight leading-[1.08]">
-              TIMOTHY KEY
+            <h1 className="font-cinzel font-bold text-[clamp(1.85rem,3.5vw,3.35rem)] text-[#7B4400] tracking-tight leading-[1.1] lg:whitespace-nowrap">
+              TIMOTHY SCOTT KEY
             </h1>
             <p className="text-xl lg:text-2xl text-[#325769] font-medium">
               Solo Singer-Songwriter • Puyallup, Washington
@@ -113,7 +113,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
           <div className="relative w-full max-w-md rounded-[28px] overflow-hidden border-4 border-[#FFB958] shadow-2xl bg-[#FFF5DF]">
             <img
               src={PROFILE_IMAGE}
-              alt="Timothy Key"
+              alt="Timothy Scott Key"
               loading="lazy"
               referrerPolicy="no-referrer"
               className="w-full h-[450px] object-cover hover:scale-105 transition-transform duration-700"

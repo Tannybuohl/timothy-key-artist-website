@@ -41,7 +41,7 @@ export const Connect: React.FC = () => {
           <span className="font-bold">Official Channels & Contact</span>
         </div>
         <h1 className="font-serif font-bold text-4xl lg:text-6xl text-[#7B4400] tracking-tight">
-          Connect with Timothy Key
+          Connect with Timothy Scott Key
         </h1>
         <p className="text-xl text-[#325769] font-medium">
           Follow official profiles, stream 'Caliber .37', or reach out directly.
@@ -135,7 +135,7 @@ export const Connect: React.FC = () => {
               <BandLabLogo />
               <h3 className="font-serif font-bold text-2xl text-[#7B4400]">BandLab</h3>
               <p className="text-xs text-[#432E14]/80 leading-relaxed">
-                Official BandLab profile for Timothy Key, artist playlist 'cool songs', community comments, direct messaging, and 233 followers.
+                Official BandLab profile for Timothy Scott Key, artist playlist 'cool songs', community comments, direct messaging, and 233 followers.
               </p>
             </div>
             <div className="pt-2">

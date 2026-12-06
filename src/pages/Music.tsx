@@ -265,7 +265,7 @@ export const Music: React.FC = () => {
         <div className="bg-gradient-to-br from-teal-50 to-sky-50 p-6 rounded-[24px] border-2 border-teal-300 text-center space-y-3 flex flex-col justify-between items-center">
           <div className="space-y-3 flex flex-col items-center">
             <BandLabLogo />
-            <h4 className="font-serif font-bold text-xl text-[#7B4400]">Timothy Key BandLab Profile</h4>
+            <h4 className="font-serif font-bold text-xl text-[#7B4400]">Timothy Scott Key BandLab Profile</h4>
             <p className="text-xs text-[#432E14]/80 max-w-sm mx-auto">
               Connect directly with Timothy, leave comments on tracks, and follow his musical creations.
             </p>
