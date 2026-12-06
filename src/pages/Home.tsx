@@ -58,7 +58,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
           </div>
 
           <div className="hero-anim space-y-2">
-            <h1 className="font-blackletter text-5xl lg:text-7xl text-[#7B4400] tracking-[0.05em] leading-[1.08]">
+            <h1 className="font-serif font-bold text-5xl lg:text-7xl text-[#7B4400] tracking-tight leading-[1.08]">
               TIMOTHY KEY
             </h1>
             <p className="text-xl lg:text-2xl text-[#325769] font-medium">

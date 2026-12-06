@@ -24,11 +24,6 @@
   font-family: 'Source Code Pro', monospace;
 }
 
-.font-blackletter {
-  font-family: 'UnifrakturMaguntia', 'Old English Text MT', 'Blackletter', Georgia, serif;
-  font-weight: 400;
-}
-
 /* Custom warm scrollbar & animations */
 ::-webkit-scrollbar {
   width: 8px;
