@@ -16,14 +16,14 @@ export const ALBUM = {
   title: "Caliber .37",
   artist: "Timothy Scott Key",
   releaseDate: "5 December 2026",
-  platform: "Spotify, Apple Music & Amazon Music",
+  platform: "Spotify, Apple Music & Deezer",
   trackCount: 8,
   totalDuration: "about 38:21",
   genre: "progressive-rock",
   albumUrl: "https://open.spotify.com/album/1dpzlWH320S75aBiRvlimK",
   coverUrl: "https://bl-prod-images.azureedge.net/v1.3/albums/789823c2-b988-45d9-8eb5-93023b464cf3/",
-  leadStory: "Caliber .37 — OUT NOW on Spotify, Apple Music & Amazon Music, 8 tracks",
-  distroKidNote: "Released 5 December 2026 via DistroKid — now streaming on Spotify, Apple Music and Amazon Music.",
+  leadStory: "Caliber .37 — OUT NOW on Spotify, Apple Music & Deezer, 8 tracks",
+  distroKidNote: "Released 5 December 2026 via DistroKid — now streaming on Spotify, Apple Music and Deezer.",
 };
 
 export const TRACKS: Track[] = [
@@ -117,8 +117,9 @@ export const TRACKS: Track[] = [
   },
 ];
 
-// Preserving verified Apple Music artist link strictly for older singles catalog reference
+// Verified streaming links
 export const APPLE_MUSIC_ARTIST_URL = "https://music.apple.com/us/artist/timothy-scott-key/1845548486";
+export const DEEZER_ALBUM_URL = "https://www.deezer.com/album/1163388582";
 
 export const THEMES = [
   { title: "Faith & Grace", desc: "Scripture, spiritual reflection, and praise grounded in timeless truth." },

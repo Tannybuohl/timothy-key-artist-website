@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
-import { TRACKS, ALBUM, APPLE_MUSIC_ARTIST_URL } from '../data/songs';
+import { TRACKS, ALBUM, APPLE_MUSIC_ARTIST_URL, DEEZER_ALBUM_URL } from '../data/songs';
 import { SongCard } from '../components/SongCard';
+import { SpotifyLogo, DeezerLogo, BandLabLogo } from '../components/PlatformLogos';
 import { Disc, ExternalLink, Clock, Sparkles, Music as MusicIcon, Info } from 'lucide-react';
 import gsap from 'gsap';
 
@@ -121,7 +122,7 @@ export const Music: React.FC = () => {
             <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300 flex items-start gap-3 text-xs text-[#432E14]/80">
               <Info size={16} className="text-amber-700 shrink-0 mt-0.5" />
               <div>
-                <strong>Streaming Platform Status:</strong> Released 5 December 2026 via DistroKid — now streaming on Spotify, Apple Music and Amazon Music.
+                <strong>Streaming Platform Status:</strong> Released 5 December 2026 via DistroKid — now streaming on Spotify, Apple Music and Deezer.
               </div>
             </div>
 
@@ -223,16 +224,16 @@ export const Music: React.FC = () => {
         </div>
       </div>
 
-      {/* 6. LISTEN ELSEWHERE / SPOTIFY & BANDLAB */}
-      <div className="scroll-reveal grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-[24px] border-2 border-amber-300 text-center space-y-3">
-          <div className="w-12 h-12 rounded-full bg-orange-500 text-white mx-auto flex items-center justify-center font-bold text-lg shadow-sm">
-            SP
+      {/* 6. LISTEN ELSEWHERE / SPOTIFY, DEEZER & BANDLAB */}
+      <div className="scroll-reveal grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-[24px] border-2 border-amber-300 text-center space-y-3 flex flex-col justify-between items-center">
+          <div className="space-y-3 flex flex-col items-center">
+            <SpotifyLogo className="w-12 h-12 shadow-sm rounded-full" />
+            <h4 className="font-serif font-bold text-xl text-[#7B4400]">'Caliber .37' on Spotify</h4>
+            <p className="text-xs text-[#432E14]/80 max-w-sm mx-auto">
+              Released 5 December 2026 via DistroKid — now streaming on Spotify, Apple Music and Deezer.
+            </p>
           </div>
-          <h4 className="font-serif font-bold text-xl text-[#7B4400]">'Caliber .37' on Spotify</h4>
-          <p className="text-xs text-[#432E14]/80 max-w-sm mx-auto">
-            Released 5 December 2026 via DistroKid — now streaming on Spotify, Apple Music and Amazon Music.
-          </p>
           <a
             href={ALBUM.albumUrl}
             target="_blank"
@@ -243,14 +244,32 @@ export const Music: React.FC = () => {
           </a>
         </div>
 
-        <div className="bg-gradient-to-br from-teal-50 to-sky-50 p-6 rounded-[24px] border-2 border-teal-300 text-center space-y-3">
-          <div className="w-12 h-12 rounded-full bg-teal-600 text-white mx-auto flex items-center justify-center font-bold text-lg shadow-sm">
-            TK
+        <div className="bg-gradient-to-br from-purple-50 to-rose-50 p-6 rounded-[24px] border-2 border-purple-300 text-center space-y-3 flex flex-col justify-between items-center">
+          <div className="space-y-3 flex flex-col items-center">
+            <DeezerLogo className="w-12 h-12 shadow-sm rounded-xl" />
+            <h4 className="font-serif font-bold text-xl text-[#7B4400]">'Caliber .37' on Deezer</h4>
+            <p className="text-xs text-[#432E14]/80 max-w-sm mx-auto">
+              All 8 tracks of 'Caliber .37' by Timothy Scott Key streaming live on Deezer.
+            </p>
           </div>
-          <h4 className="font-serif font-bold text-xl text-[#7B4400]">Timothy Key BandLab Profile</h4>
-          <p className="text-xs text-[#432E14]/80 max-w-sm mx-auto">
-            Connect directly with Timothy, leave comments on tracks, and follow his musical creations.
-          </p>
+          <a
+            href={DEEZER_ALBUM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block px-6 py-2.5 rounded-full bg-purple-900 text-white text-xs font-medium hover:bg-purple-950 transition-colors shadow-sm"
+          >
+            Open Album on Deezer
+          </a>
+        </div>
+
+        <div className="bg-gradient-to-br from-teal-50 to-sky-50 p-6 rounded-[24px] border-2 border-teal-300 text-center space-y-3 flex flex-col justify-between items-center">
+          <div className="space-y-3 flex flex-col items-center">
+            <BandLabLogo className="w-12 h-12 shadow-sm rounded-xl" />
+            <h4 className="font-serif font-bold text-xl text-[#7B4400]">Timothy Key BandLab Profile</h4>
+            <p className="text-xs text-[#432E14]/80 max-w-sm mx-auto">
+              Connect directly with Timothy, leave comments on tracks, and follow his musical creations.
+            </p>
+          </div>
           <a
             href="https://www.bandlab.com/timothy733"
             target="_blank"

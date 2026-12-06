@@ -186,7 +186,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
                 {ALBUM.totalDuration}
               </span>
               <span className="px-3 py-1 bg-violet-100 text-violet-900 rounded-lg border border-violet-200">
-                Spotify, Apple Music & Amazon Music
+                Spotify, Apple Music & Deezer
               </span>
             </div>
 

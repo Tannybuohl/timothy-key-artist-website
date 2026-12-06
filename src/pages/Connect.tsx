@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from 'react';
-import { TRACKS, ALBUM, APPLE_MUSIC_ARTIST_URL, QUOTES } from '../data/songs';
+import { TRACKS, ALBUM, APPLE_MUSIC_ARTIST_URL, DEEZER_ALBUM_URL } from '../data/songs';
 import { SongCard } from '../components/SongCard';
-import { Radio, ExternalLink, MessageSquare, Disc, HelpCircle } from 'lucide-react';
+import { SpotifyLogo, AppleMusicLogo, BandLabLogo, DeezerLogo } from '../components/PlatformLogos';
+import { Radio, ExternalLink, MessageSquare, HelpCircle } from 'lucide-react';
 import gsap from 'gsap';
 
 export const Connect: React.FC = () => {
@@ -61,16 +62,14 @@ export const Connect: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* Spotify Card */}
           <div className="bg-[#FFFDF9] rounded-[28px] p-8 border-2 border-amber-300 shadow-md flex flex-col justify-between space-y-6 hover:border-amber-500 transition-colors">
             <div className="space-y-3">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center font-bold text-xl shadow-md">
-                SP
-              </div>
+              <SpotifyLogo className="w-14 h-14 shadow-md rounded-full" />
               <h3 className="font-serif font-bold text-2xl text-[#7B4400]">Spotify</h3>
               <p className="text-xs text-[#432E14]/80 leading-relaxed">
-                Stream the new progressive-rock album 'Caliber .37' by Timothy Scott Key — released 5 December 2026 via DistroKid — now streaming on Spotify, Apple Music and Amazon Music.
+                Stream the new progressive-rock album 'Caliber .37' by Timothy Scott Key — released 5 December 2026 via DistroKid — now streaming on Spotify, Apple Music and Deezer.
               </p>
             </div>
             <div className="pt-2">
@@ -89,9 +88,7 @@ export const Connect: React.FC = () => {
           {/* Apple Music Card */}
           <div className="bg-[#FFFDF9] rounded-[28px] p-8 border-2 border-teal-300 shadow-md flex flex-col justify-between space-y-6 hover:border-teal-500 transition-colors">
             <div className="space-y-3">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-teal-600 to-[#325769] text-white flex items-center justify-center font-bold text-xl shadow-md">
-                AM
-              </div>
+              <AppleMusicLogo className="w-14 h-14 shadow-md rounded-2xl" />
               <h3 className="font-serif font-bold text-2xl text-[#7B4400]">Apple Music</h3>
               <p className="text-xs text-[#432E14]/80 leading-relaxed">
                 Artist page for Timothy Scott Key — 'Caliber .37' (released 5 December 2026 via DistroKid) and his earlier singles are streaming on Apple Music.
@@ -110,12 +107,32 @@ export const Connect: React.FC = () => {
             </div>
           </div>
 
+          {/* Deezer Card */}
+          <div className="bg-[#FFFDF9] rounded-[28px] p-8 border-2 border-purple-300 shadow-md flex flex-col justify-between space-y-6 hover:border-purple-500 transition-colors">
+            <div className="space-y-3">
+              <DeezerLogo className="w-14 h-14 shadow-md rounded-2xl" />
+              <h3 className="font-serif font-bold text-2xl text-[#7B4400]">Deezer</h3>
+              <p className="text-xs text-[#432E14]/80 leading-relaxed">
+                Stream 'Caliber .37' (8 tracks) by Timothy Scott Key live on Deezer.
+              </p>
+            </div>
+            <div className="pt-2">
+              <a
+                href={DEEZER_ALBUM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-full bg-purple-900 text-white text-sm font-medium hover:bg-purple-950 shadow-sm transition-colors"
+              >
+                <span>Listen to 'Caliber .37' on Deezer</span>
+                <ExternalLink size={16} />
+              </a>
+            </div>
+          </div>
+
           {/* BandLab Card */}
           <div className="bg-[#FFFDF9] rounded-[28px] p-8 border-2 border-rose-300 shadow-md flex flex-col justify-between space-y-6 hover:border-rose-500 transition-colors">
             <div className="space-y-3">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500 to-[#7B4400] text-white flex items-center justify-center font-bold text-xl shadow-md">
-                BL
-              </div>
+              <BandLabLogo className="w-14 h-14 shadow-md rounded-2xl" />
               <h3 className="font-serif font-bold text-2xl text-[#7B4400]">BandLab</h3>
               <p className="text-xs text-[#432E14]/80 leading-relaxed">
                 Official BandLab profile for Timothy Key, artist playlist 'cool songs', community comments, direct messaging, and 233 followers.
@@ -215,7 +232,7 @@ export const Connect: React.FC = () => {
           <div className="bg-[#FFF8F0] p-5 rounded-2xl border border-purple-200/80 space-y-1">
             <h4 className="font-serif font-bold text-lg text-[#7B4400]">Where is 'Caliber .37' available to stream?</h4>
             <p className="text-xs leading-relaxed text-[#432E14]/80">
-              Released 5 December 2026 via DistroKid — now streaming on Spotify, Apple Music and Amazon Music.
+              Released 5 December 2026 via DistroKid — now streaming on Spotify, Apple Music and Deezer.
             </p>
           </div>
         </div>
