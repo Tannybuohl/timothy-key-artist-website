@@ -142,3 +142,68 @@ export const QUOTES = [
   "We're all Earthen vessels of the potter's hand, be wary of what you put in your vessel.",
   "Original by Timothy Scott Key #singer&songwriter #blessed #I play my instruments",
 ];
+
+export interface Single {
+  number: number;
+  title: string;
+  artist: string;
+  label: string;
+  releaseDate: string;
+  duration: string;
+  coverUrl: string;
+  appleMusicUrl: string;
+  deezerUrl: string;
+  spotifyUrl: string;
+}
+
+export const SINGLES: Single[] = [
+  {
+    number: 1,
+    title: "Sonnet 33",
+    artist: "Timothy Scott Key",
+    label: "GospelRecords",
+    releaseDate: "10 October 2025",
+    duration: "3:42",
+    coverUrl: "https://cdn-images.dzcdn.net/images/cover/9ce31578dedb8e4ef5d3a25f3993caab/1000x1000-000000-80-0-0.jpg",
+    appleMusicUrl: "https://music.apple.com/us/album/sonnet-33/1846002207?i=1846002208",
+    deezerUrl: "https://www.deezer.com/track/3597885772",
+    spotifyUrl: "https://open.spotify.com/track/0f30Js9IlbxPbbmrViYwe9",
+  },
+  {
+    number: 2,
+    title: "Sunlit Reflections",
+    artist: "Timothy Scott Key",
+    label: "GospelRecords",
+    releaseDate: "17 October 2025",
+    duration: "2:18",
+    coverUrl: "https://cdn-images.dzcdn.net/images/cover/ea0b246ebfdaf129afe4b289a5802919/1000x1000-000000-80-0-0.jpg",
+    appleMusicUrl: "https://music.apple.com/us/album/sunlit-reflections/1846261244?i=1846261245",
+    deezerUrl: "https://www.deezer.com/track/3598975752",
+    spotifyUrl: "https://open.spotify.com/track/5hOS66EB1zIMLBmVyqQ8Eh",
+  },
+  {
+    number: 3,
+    title: "Dance Eternal",
+    artist: "Timothy Scott Key",
+    label: "GospelRecords",
+    releaseDate: "29 October 2025",
+    duration: "4:24",
+    coverUrl: "https://cdn-images.dzcdn.net/images/cover/8b04e37d496022b864e4cbf59e9971c5/1000x1000-000000-80-0-0.jpg",
+    appleMusicUrl: "https://music.apple.com/us/album/dance-eternal/1850346923?i=1850346924",
+    deezerUrl: "https://www.deezer.com/track/3628966812",
+    spotifyUrl: "https://open.spotify.com/track/3cJsRDOJCOhjSdqpogn7vj",
+  },
+  {
+    number: 4,
+    title: "Struggle To Relent",
+    artist: "Timothy Scott Key",
+    label: "GospelRecords",
+    releaseDate: "4 November 2025",
+    duration: "3:28",
+    coverUrl: "https://cdn-images.dzcdn.net/images/cover/6a6c6e62fd2ab13ede67332566c58a45/1000x1000-000000-80-0-0.jpg",
+    appleMusicUrl: "https://music.apple.com/us/album/struggle-to-relent/1850191121?i=1850191122",
+    deezerUrl: "https://www.deezer.com/track/3628755562",
+    spotifyUrl: "https://open.spotify.com/track/743JL97M3ziskW9qIEXBcH",
+  },
+];
+

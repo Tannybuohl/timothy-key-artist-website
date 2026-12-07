@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from 'react';
-import { ALBUM, APPLE_MUSIC_ARTIST_URL, DEEZER_ALBUM_URL } from '../data/songs';
+import { ALBUM, SINGLES, APPLE_MUSIC_ARTIST_URL, DEEZER_ALBUM_URL } from '../data/songs';
 import { useLiveTracks } from '../hooks/useLiveTracks';
 import { SongCard } from '../components/SongCard';
+import { SingleCard } from '../components/SingleCard';
 import { SpotifyLogo, DeezerLogo, BandLabLogo } from '../components/PlatformLogos';
 import { Disc, ExternalLink, Clock, Sparkles, Music as MusicIcon, Info } from 'lucide-react';
 import gsap from 'gsap';
@@ -200,7 +201,30 @@ export const Music: React.FC = () => {
         </div>
       </div>
 
-      {/* 5. APPLE MUSIC ARTIST PROFILE */}
+      {/* 5. SINGLES */}
+      <div className="scroll-reveal space-y-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#FFB958]/30 pb-3">
+          <div>
+            <h2 className="font-serif font-bold text-3xl text-[#7B4400]">
+              Singles
+            </h2>
+            <p className="text-sm text-[#432E14]/80 mt-1">
+              Four 2025 singles by Timothy Scott Key on GospelRecords — listen on Apple Music, Deezer and Spotify.
+            </p>
+          </div>
+          <div className="text-xs font-mono text-amber-900 font-bold bg-amber-100 px-3 py-1 rounded-full border border-amber-300">
+            4 Singles • 2025
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {SINGLES.map((single, index) => (
+            <SingleCard key={single.number} single={single} index={index} />
+          ))}
+        </div>
+      </div>
+
+      {/* 6. APPLE MUSIC ARTIST PROFILE */}
       <div className="scroll-reveal bg-[#FFF5DF] rounded-[32px] p-8 lg:p-10 border border-[#FFB958]/30 shadow-sm space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
