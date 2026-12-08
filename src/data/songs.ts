@@ -22,7 +22,7 @@ export const ALBUM = {
   totalDuration: "about 38:21",
   genre: "progressive-rock",
   albumUrl: "https://open.spotify.com/album/1dpzlWH320S75aBiRvlimK",
-  coverUrl: "https://bl-prod-images.azureedge.net/v1.3/albums/789823c2-b988-45d9-8eb5-93023b464cf3/",
+  coverUrl: "/src/assets/caliber-37-cover.png",
   leadStory: "Caliber .37 — OUT NOW on Spotify, Apple Music & Deezer, 8 tracks",
   distroKidNote: "Released 5 December 2026 via DistroKid — now streaming on Spotify, Apple Music and Deezer.",
 };
