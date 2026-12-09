@@ -105,7 +105,7 @@ export const SongCard: React.FC<SongCardProps> = ({ track, index }) => {
 
         {/* Track Title and Cover */}
         <div className="flex items-start gap-4 mb-3">
-          <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden shrink-0 border-2 border-[#FFB958]/50 bg-[#FFF5DF] shadow-md relative group-hover:scale-105 transition-transform duration-500">
+          <div className="w-[140px] h-[140px] sm:w-[168px] sm:h-[168px] rounded-2xl overflow-hidden shrink-0 border-2 border-[#FFB958]/50 bg-[#FFF5DF] shadow-md relative group-hover:scale-105 transition-transform duration-500">
             {!imgError && track.coverUrl ? (
               <img
                 src={track.coverUrl}
@@ -141,7 +141,7 @@ export const SongCard: React.FC<SongCardProps> = ({ track, index }) => {
             style={{ borderRadius: '12px' }}
             src={`https://open.spotify.com/embed/track/${track.spotifyId}?utm_source=generator&theme=0`}
             width="100%"
-            height="152"
+            height="106"
             frameBorder="0"
             allowFullScreen
             allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
