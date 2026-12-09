@@ -20,6 +20,24 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
         { opacity: 0, y: 30 },
         { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out' }
       );
+
+      // Hero photo text: rises in from the bottom, then keeps drifting gently
+      const photoText = heroRef.current.querySelector('.hero-photo-text');
+      if (photoText) {
+        gsap.fromTo(
+          photoText,
+          { opacity: 0, y: 60 },
+          { opacity: 1, y: 0, duration: 1.1, delay: 0.5, ease: 'power3.out' }
+        );
+        gsap.to(photoText, {
+          y: -8,
+          duration: 2.6,
+          ease: 'sine.inOut',
+          yoyo: true,
+          repeat: -1,
+          delay: 1.8,
+        });
+      }
     }
 
     // Section Scroll Reveals
@@ -119,7 +137,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
               referrerPolicy="no-referrer"
               className="w-full h-[450px] object-cover hover:scale-105 transition-transform duration-700"
             />
-            <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#7B4400] via-[#7B4400]/60 to-transparent p-6 text-white">
+            <div className="hero-photo-text absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#7B4400] via-[#7B4400]/60 to-transparent p-6 text-white">
               <div className="font-serif text-2xl font-bold">Timothy Scott Key</div>
               <p className="text-xs font-mono text-amber-200 mt-1">
                 "Caliber .37 isn't an album, It's an experience"
