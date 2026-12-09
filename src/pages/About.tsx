@@ -46,7 +46,7 @@ export const About: React.FC = () => {
           </p>
 
           <p className="text-[#432E14]/85 text-lg leading-relaxed">
-            Timothy Scott Key is a solo singer-songwriter from Puyallup, Washington. His account began in March 2025, he has 233 followers on BandLab, and faith, gratitude and family are central themes in his songs.
+            Born in Lafayette, Louisiana and raised in Westlake, Louisiana, Timothy Scott Key is a solo singer-songwriter now based in Puyallup, Washington. He joined the United States Navy at 19 and served five years aboard the USS Nevada (SSBN-733). His account began in March 2025, he has 233 followers on BandLab, and faith, gratitude and family are central themes in his songs.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -124,6 +124,52 @@ export const About: React.FC = () => {
             </p>
           </div>
         </div>
+      </div>
+
+      {/* 3. SERVICE & BACKGROUND */}
+      <div className="scroll-reveal bg-gradient-to-br from-[#EFF6FB] via-[#FFF8F0] to-[#FFF5DF] rounded-[32px] p-8 lg:p-12 border-2 border-[#325769]/30 shadow-lg space-y-8">
+        <div className="max-w-2xl">
+          <span className="text-xs font-mono text-[#325769] uppercase tracking-wider block mb-1">
+            Background
+          </span>
+          <h2 className="font-serif font-bold text-3xl text-[#7B4400]">
+            Service & Background
+          </h2>
+          <p className="text-[#432E14]/85 text-base mt-2 leading-relaxed">
+            Born in Lafayette, Louisiana and raised in Westlake, Louisiana, Timothy joined the United States Navy at 19 and served five years aboard the USS Nevada (SSBN-733), a nuclear-powered submarine, as an A-Ganger (Auxiliary Machinist Mate) — reaching the rank of E5 in five years and discharged honorably.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="bg-[#FFFDF9] p-5 rounded-2xl border-2 border-[#325769]/25 shadow-sm space-y-1.5">
+            <div className="text-xs font-mono font-bold text-[#325769] uppercase">Service</div>
+            <p className="text-sm text-[#432E14]/85 leading-relaxed">
+              United States Navy — 5 years aboard USS Nevada (SSBN-733), nuclear-powered submarine.
+            </p>
+          </div>
+          <div className="bg-[#FFFDF9] p-5 rounded-2xl border-2 border-[#325769]/25 shadow-sm space-y-1.5">
+            <div className="text-xs font-mono font-bold text-[#325769] uppercase">Role & Rank</div>
+            <p className="text-sm text-[#432E14]/85 leading-relaxed">
+              A-Ganger (Auxiliary Machinist Mate) — obtained the rank of E5 in five years.
+            </p>
+          </div>
+          <div className="bg-[#FFFDF9] p-5 rounded-2xl border-2 border-[#325769]/25 shadow-sm space-y-1.5">
+            <div className="text-xs font-mono font-bold text-[#325769] uppercase">Motto</div>
+            <p className="text-sm text-[#432E14]/85 leading-relaxed">
+              SSBN-733 motto: “Silent Sentry.”
+            </p>
+          </div>
+          <div className="bg-[#FFFDF9] p-5 rounded-2xl border-2 border-[#325769]/25 shadow-sm space-y-1.5">
+            <div className="text-xs font-mono font-bold text-[#325769] uppercase">Trade</div>
+            <p className="text-sm text-[#432E14]/85 leading-relaxed">
+              Journeyman machinist — completed a 4-year apprenticeship through PSNS Naval Shipyard in Bremerton, WA.
+            </p>
+          </div>
+        </div>
+
+        <p className="text-sm text-[#432E14]/80 leading-relaxed">
+          Discharged honorably after five years of service.
+        </p>
       </div>
 
       {/* 3. PUYALLUP, WASHINGTON */}
