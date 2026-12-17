@@ -55,7 +55,7 @@ export const SingleCard: React.FC<SingleCardProps> = ({ single, index }) => {
 
         {/* Cover + Details */}
         <div className="flex flex-col sm:flex-row items-start gap-4">
-          <div className="w-[140px] h-[140px] sm:w-[160px] sm:h-[160px] rounded-2xl overflow-hidden shrink-0 border-2 border-[#FFB958]/50 bg-[#FFF5DF] shadow-md relative group-hover:scale-105 transition-transform duration-500">
+          <div className="w-[161px] h-[161px] sm:w-[184px] sm:h-[184px] rounded-2xl overflow-hidden shrink-0 border-2 border-[#FFB958]/50 bg-[#FFF5DF] shadow-md relative group-hover:scale-105 transition-transform duration-500">
             {!imgError && single.coverUrl ? (
               <img
                 src={single.coverUrl}
