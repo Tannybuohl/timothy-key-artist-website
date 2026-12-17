@@ -105,7 +105,7 @@ export const SongCard: React.FC<SongCardProps> = ({ track, index }) => {
 
         {/* Track Title and Cover */}
         <div className="flex items-start gap-4 mb-3">
-          <div className="w-[175px] h-[175px] sm:w-[210px] sm:h-[210px] rounded-2xl overflow-hidden shrink-0 border-2 border-[#FFB958]/50 bg-[#FFF5DF] shadow-md relative group-hover:scale-105 transition-transform duration-500">
+          <div className="w-[201px] h-[201px] sm:w-[242px] sm:h-[242px] rounded-2xl overflow-hidden shrink-0 border-2 border-[#FFB958]/50 bg-[#FFF5DF] shadow-md relative group-hover:scale-105 transition-transform duration-500">
             {!imgError && track.coverUrl ? (
               <img
                 src={track.coverUrl}
