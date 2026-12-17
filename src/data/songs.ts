@@ -131,7 +131,7 @@ export const APPLE_MUSIC_ARTIST_URL = "https://music.apple.com/us/artist/timothy
 export const DEEZER_ALBUM_URL = "https://www.deezer.com/album/1163388582";
 
 export const THEMES = [
-  { title: "Faith & Grace", desc: "Scripture, spiritual reflection, and praise grounded in timeless truth." },
+  { title: "Faith & Grace", desc: "My faith in Jesus Christ of Nazareth is essential and my driving factor in creating music. Scripture, spiritual reflection, and praise grounded in timeless truth." },
   { title: "Time & Chapters", desc: "Reflections on closing chapters, opening new paths, and living one day at a time." },
   { title: "Working Hands", desc: "Authentic musicianship — guitar, vocals, and songwriting recorded by his own hands." },
   { title: "South West Louisiana Roots", desc: "From Westlake, Louisiana. “Timothy is a Ragin Cajun” — enjoys gumbo and boudin." },
