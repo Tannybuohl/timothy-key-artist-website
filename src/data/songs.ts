@@ -134,7 +134,7 @@ export const THEMES = [
   { title: "Faith & Grace", desc: "Scripture, spiritual reflection, and praise grounded in timeless truth." },
   { title: "Time & Chapters", desc: "Reflections on closing chapters, opening new paths, and living one day at a time." },
   { title: "Working Hands", desc: "Authentic musicianship — guitar, vocals, and songwriting recorded by his own hands." },
-  { title: "Puyallup Roots", desc: "Independent music written, arranged, and performed in Puyallup, Washington." },
+  { title: "South West Louisiana Roots", desc: "From Westlake, Louisiana. “Timothy is a Ragin Cajun” — enjoys gumbo and boudin." },
 ];
 
 export const QUOTES = [
