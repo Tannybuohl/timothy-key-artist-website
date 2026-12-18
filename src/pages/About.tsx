@@ -2,8 +2,10 @@ import React, { useEffect, useRef } from 'react';
 import { PROFILE_IMAGE, QUOTES, ALBUM } from '../data/songs';
 import { MapPin, User, Disc, Sparkles } from 'lucide-react';
 import gsap from 'gsap';
+import { useLiveFollowers } from '../hooks/useLiveFollowers';
 
 export const About: React.FC = () => {
+  const followers = useLiveFollowers();
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -46,7 +48,7 @@ export const About: React.FC = () => {
           </p>
 
           <p className="text-[#432E14]/85 text-lg leading-relaxed">
-            Born in Lafayette, Louisiana and raised in Westlake, Louisiana, Timothy Scott Key is a solo singer-songwriter now based in Puyallup, Washington. He joined the United States Navy at 19 and served five years aboard the USS Nevada (SSBN-733). His account began in March 2025, he has 233 followers on BandLab, and faith, gratitude and family are central themes in his songs.
+            Born in Lafayette, Louisiana and raised in Westlake, Louisiana, Timothy Scott Key is a solo singer-songwriter now based in Puyallup, Washington. He joined the United States Navy at 19 and served five years aboard the USS Nevada (SSBN-733). His account began in March 2025, he has {followers} followers on BandLab, and faith, gratitude and family are central themes in his songs.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -189,7 +191,7 @@ export const About: React.FC = () => {
         <div className="lg:col-span-6 bg-[#FFFDF9] p-6 rounded-2xl border border-amber-300 space-y-3 shadow-xs">
           <div className="font-serif font-bold text-lg text-[#7B4400]">BandLab Community</div>
           <p className="text-xs text-[#432E14]/85 leading-relaxed">
-            Timothy is a solo singer-songwriter from Puyallup, Washington; his account began in March 2025; he has 233 followers on BandLab; faith, gratitude and family are central themes in his songs.
+            Timothy is a solo singer-songwriter from Puyallup, Washington; his account began in March 2025; he has {followers} followers on BandLab; faith, gratitude and family are central themes in his songs.
           </p>
         </div>
       </div>

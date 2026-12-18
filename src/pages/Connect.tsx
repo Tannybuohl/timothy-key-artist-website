@@ -4,8 +4,10 @@ import { SongCard } from '../components/SongCard';
 import { SpotifyLogo, AppleMusicLogo, BandLabLogo, DeezerLogo } from '../components/PlatformLogos';
 import { Radio, ExternalLink, MessageSquare, HelpCircle } from 'lucide-react';
 import gsap from 'gsap';
+import { useLiveFollowers } from '../hooks/useLiveFollowers';
 
 export const Connect: React.FC = () => {
+  const followers = useLiveFollowers();
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -135,7 +137,7 @@ export const Connect: React.FC = () => {
               <BandLabLogo />
               <h3 className="font-serif font-bold text-2xl text-[#7B4400]">BandLab</h3>
               <p className="text-xs text-[#432E14]/80 leading-relaxed">
-                Official BandLab profile for Timothy Scott Key, artist playlist 'cool songs', community comments, direct messaging, and 233 followers.
+                Official BandLab profile for Timothy Scott Key, artist playlist 'cool songs', community comments, direct messaging, and {followers} followers.
               </p>
             </div>
             <div className="pt-2">
