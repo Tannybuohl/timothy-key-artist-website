@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { PROFILE_IMAGE, ALBUM, THEMES } from '../data/songs';
 import { useLiveTracks } from '../hooks/useLiveTracks';
+import { useLiveFollowers } from '../hooks/useLiveFollowers';
 import { SongCard } from '../components/SongCard';
 import { ExternalLink, Sparkles, MapPin, Disc, Radio, Clock, ArrowRight } from 'lucide-react';
 import gsap from 'gsap';
@@ -61,6 +62,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
     });
   }, []);
   const tracks = useLiveTracks();
+  const followers = useLiveFollowers();
   const leadTrack = tracks[0]; // Earthen Vessel
   const firstBatch = tracks.slice(1, 4); // WUTB, Heavier, OD@AT
   const secondBatch = tracks.slice(4, 8); // Fragment Memories, The Seeker, Pages of Time, Eyes Full Of Grace
@@ -112,7 +114,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
           {/* Verified Stats Strip */}
           <div className="hero-anim grid grid-cols-3 gap-3 pt-6 border-t border-[#FFB958]/30 max-w-lg">
             <div className="bg-[#FFF5DF] p-3 rounded-2xl border border-amber-300/40 shadow-xs">
-              <div className="font-serif font-bold text-2xl text-amber-900">233</div>
+              <div className="font-serif font-bold text-2xl text-amber-900">{followers}</div>
               <div className="text-[11px] text-[#325769] uppercase font-mono">Followers</div>
             </div>
             <div className="bg-[#FFF5DF] p-3 rounded-2xl border border-teal-300/40 shadow-xs">
